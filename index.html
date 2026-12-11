@@ -448,7 +448,10 @@ body.esc #tip,body.esc #wheelL,body.esc #wheel{opacity:0!important}
 @media (max-width:520px){#rBtns{flex-wrap:nowrap}#rBtns .btn{flex:1;padding:9px 6px;font-size:14px;white-space:nowrap}#rBtns .btn.big{flex:1.25;font-size:17px;padding:11px 6px}}
 .modal.title .orir{margin:2px 0}.modal.title .orir .btn{margin:0}
 @media (max-height:500px) and (min-width:521px){#tBtns>.tiers{grid-column:auto!important;flex-wrap:nowrap;gap:3px;padding:2px 4px!important}#tBtns .tier{white-space:nowrap;min-width:29px;min-height:32px!important;padding:2px 5px;font-size:12.5px}#tBtns>.goals{flex-wrap:nowrap;gap:4px;overflow:hidden}#tBtns>.goals b{display:none}.modal.title .ac-chip{justify-self:center}#tBtns>.btn.b-gold:only-of-type{grid-column:auto}}
-#gS{word-break:keep-all}@media (max-width:520px){#gDots{gap:3px!important;flex-wrap:nowrap!important}.g-dot{transform:scale(.8)}}
+#gS{word-break:keep-all}@media (max-width:520px){.g-nav{gap:4px!important}#gDots{gap:3px!important;flex-wrap:nowrap!important;min-width:0}.g-dot{width:11px!important;height:11px!important;min-width:0!important;border-width:1.5px!important;padding:0!important}}
+.pf-sub{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}.ac-f{gap:6px}.nick-in[hidden]{display:none}
+.thx{margin-top:9px;font:700 11.5px "Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#6A5A88}
+.cc-t{min-height:36px;padding:4px 11px;border-radius:99px;border:2px solid var(--ink);background:#fff;font:800 12.5px "Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);cursor:pointer}#ccW{margin-top:8px}#ccW[hidden]{display:none}.pf-prev{flex-wrap:wrap}
 </style>
 <meta name="description" content="크롬 구슬로 구미 군단을 터뜨리는 3D 핀볼 액션! 맵 이벤트, 멀티볼, 잭팟, 젤리 로봇청소기까지! 설치 없이 바로 플레이.">
 <meta property="og:type" content="website"><meta property="og:title" content="GUMBALL RIOT 3D · 말랑 구슬 대폭주">
@@ -4974,8 +4977,8 @@ var CFG = {
   combo: { decay: 2.0, holoAt: 30, holoOther: 0.08, holoTime: 8, dmgPer: 0.005, dmgCap: 0.5 },
   spawnDist: 720, maxTexts: 14, espdPerMin: 0.07,
   spawn: { base: 2.1, perMin: 1.0, gobMul: 0.5, cluster: [1, 3], cap: 270, bossMul: 0.35, rushMul: 2.1 },
-  ehp: { lin: 0.28, quad: 0.08 },     // enemy hp × (1 + lin·m + quad·m²), m = minutes
-  edmgPerMin: 0.24,
+  ehp: { lin: 0.28, quad: 0.09 },     // enemy hp × (1 + lin·m + quad·m²), m = minutes
+  edmgPerMin: 0.29,
   capsule: { every: [13, 17], first: 15, hatch: 6.5, flip: 0.33, offer: 0.28, weights: [60, 28, 10, 2], shinePer: 1, pity: 3 },
   xpNeed: function (n) { return CFG.xp[0] + CFG.xp[1] * n + Math.floor(CFG.xp[2] * n * n); },
   xp: [8, 10, 1.5],        // level n needs a + b·n + c·n²
@@ -4984,7 +4987,7 @@ var CFG = {
   shop: { goal: [220, 360, 480, 600, 720, 840, 960] },   // coins for each bonus wheel; they are spent by themselves
   times: { slab: 25, beetle: 50, mimic: 115, fizz: 150, tilt: 205, tiltLen: 22, steer: 335, gob: 270, turret: 380,
            knight: 165, lead: 190, leadEvery: 40, rush: 430, rushLen: 43, crank: 490, eliteEvery: 70 },
-  boss: { gobHp: 8500, crankHp: 72000, gobLeave: 110, gobHeal: 0.003, focus: 0.55, gobSpit: 24, phaseMin: 12, breath: 14 },  // fixed HP (×1.35 on hard)
+  boss: { gobHp: 8500, crankHp: 98000, gobLeave: 110, gobHeal: 0.003, focus: 0.55, gobSpit: 24, phaseMin: 12, breath: 14 },  // fixed HP (×1.35 on hard)
   rarityLv: [1, 1, 1, 2],             // levels granted by a card of each rarity
   rarityPower: [0, 0.03, 0.05, 0.06], // bonus global damage per card rarity
   gumdrops: { perKill: 1 / 150, perMin: 3, perBoss: 20, win: 40, tierMul: [1, 1.5, 1.65, 1.8, 1.95, 2.1] }
@@ -5231,6 +5234,7 @@ var AU = (function () {
     shoot: function () { if (!gate('shoot', 70)) return; tone({ f: 900, f2: 1500, type: 'sine', d: 0.05, g: 0.035, det: 30, low: 1 }); },
     dash: function () { noise({ d: 0.22, g: 0.22, ff: 600, f2: 3200, q: 1.2 }); tone({ f: 200, f2: 520, type: 'sawtooth', d: 0.16, g: 0.06, fil: 'lowpass', ff: 1400 }); },
     boing: function (n, x) { if (!gate('boing', 45)) return; var pn = panFor(x); tone({ f: 260 + n * 90, f2: 620 + n * 160, type: 'sine', d: 0.18, g: 0.2, pan: pn }); tone({ f: 130 + n * 45, f2: 300, type: 'triangle', d: 0.15, g: 0.12, pan: pn }); },
+    twang: function (x) { var pn = panFor(x); tone({ f: 150, f2: 620, type: 'triangle', d: 0.16, g: 0.2, pan: pn }); tone({ f: 620, f2: 300, type: 'sawtooth', d: 0.3, g: 0.07, at: 0.05, fil: 'lowpass', ff: 2200, det: 30, pan: pn }); noise({ d: 0.16, g: 0.1, ff: 900, f2: 3600, q: 1.5, at: 0.03 }); },
     bumper: function (x) { if (!gate('bumper', 50)) return; var pn = panFor(x); tone({ f: 520, f2: 1040, type: 'square', d: 0.09, g: 0.07, fil: 'lowpass', ff: 3000, pan: pn }); tone({ f: 1560, type: 'sine', d: 0.12, g: 0.06, at: 0.03, pan: pn }); },
     gem: function () { if (!gate('gem', 35)) return; tone({ f: 1800 + Math.random() * 600, type: 'sine', d: 0.05, g: 0.045, low: 1 }); },
     coin: function () { if (!gate('coin', 60)) return; tone({ f: 1975, type: 'square', d: 0.06, g: 0.04, fil: 'lowpass', ff: 5000, low: 1 }); tone({ f: 2637, type: 'square', d: 0.12, g: 0.04, at: 0.05, fil: 'lowpass', ff: 5000, low: 1 }); },
@@ -5421,7 +5425,7 @@ function newRun(opts) {
     pendingLv: 0, jackpot: 0, shopPending: 0, tilt: null, rush: false, domeSpin: 0, domeAng: 0,
     hitstop: 0, viewR: 620, gridLen: 0, dashCount: 0, lastHurtT: -9, bigHits: 0
   };
-  riotInit(); augInit(); mevInit(); wheelInit(); bmoveInit(); rollBumpers();
+  riotInit(); augInit(); mevInit(); wheelInit(); bmoveInit(); bandInit(); rollBumpers();
   addWeapon(ch.start, 1);
   if (ch.foil) G.passives.foil = ch.foil;
   recalc();
@@ -6090,7 +6094,7 @@ function updBumpers(dt) {
       if (p.dashT > 0) {
         var dot = p.dvx * nx + p.dvy * ny;
         if (dot < 0) {
-          p.dvx -= 2 * dot * nx; p.dvy -= 2 * dot * ny; p.dashT = Math.max(p.dashT, 0) + CFG.dash.bounceExtend; p.dashId = ++G.dashCount;
+          p.dvx -= 2 * dot * nx; p.dvy -= 2 * dot * ny; zing(nx, ny); p.dashT = Math.max(p.dashT, 0) + CFG.dash.bounceExtend; p.dashId = ++G.dashCount; p.bigB = 0;
           addCombo(2); b.hit = 0.3; bumperHit(b); augBumper(b); augBounce(p.x, p.y, nx, ny); AU.S.bumper(b.x); AU.S.boing(2, b.x); shakeAdd(0.3); HOOK.buzz(15);
           burst(p.x, p.y, 16, '#FF8FE0', 380, 4); ring(b.x, b.y, b.r, b.r + 70, '#FF8FE0', 0.3); text(b.x, b.y - b.r - 16, 'BUMPER +2', '#FF8FE0', 15);
         }
@@ -6110,7 +6114,7 @@ function tryDash(dx, dy) {
   var p = G.p; if (p.dashCd > 0 || p.dashT > 0 || G.over || G.won) return false;
   var l = Math.hypot(dx, dy); if (l < 0.01) { dx = p.fx; dy = p.fy; l = Math.hypot(dx, dy) || 1; }
   dx /= l; dy /= l;
-  p.dvx = dx * CFG.dash.speed; p.dvy = dy * CFG.dash.speed; p.dashT = CFG.dash.time; p.dashB = 0; p.dashCd = dashCdNow(); augDashStart(); G.dashCount++; p.dashId = G.dashCount;
+  p.dvx = dx * CFG.dash.speed; p.dvy = dy * CFG.dash.speed; p.dashT = CFG.dash.time; p.dashB = 0; p.bigB = 0; p.dashCd = dashCdNow(); augDashStart(); G.dashCount++; p.dashId = G.dashCount;
   p.fx = dx; p.fy = dy;
   AU.S.dash(); HOOK.buzz(10); shakeAdd(0.12); ring(p.x, p.y, 8, 60, '#E8F4FF', 0.2);
   if (!G.ev.dashed) { G.ev.dashed = 1; }
@@ -6128,7 +6132,7 @@ function updPlayer(dt, ix, iy) {
       var nx = p.x / L, ny = p.y / L, dot = p.dvx * nx + p.dvy * ny;
       p.x = nx * (lim - 1); p.y = ny * (lim - 1);
       if (p.dashB < P.bounces) {
-        p.dvx -= 2 * dot * nx; p.dvy -= 2 * dot * ny; p.dashB++; p.dashT = Math.max(p.dashT, 0) + CFG.dash.bounceExtend;
+        p.dvx -= 2 * dot * nx; p.dvy -= 2 * dot * ny; zing(-nx, -ny); p.dashB++; p.dashT = Math.max(p.dashT, 0) + CFG.dash.bounceExtend;
         addCombo(1); augBounce(p.x, p.y, -nx, -ny); AU.S.boing(p.dashB, p.x); shakeAdd(0.25); HOOK.buzz(12); burst(p.x, p.y, 14, '#FFFFFF', 360, 4); ring(p.x, p.y, 6, 70, '#BFF6FF', 0.25);
         text(p.x - nx * 40, p.y - ny * 40, 'BOING ×' + p.dashB, '#BFF6FF', 15);
         p.dashId = ++G.dashCount; // can hit the same enemies again after a bounce
@@ -6144,9 +6148,10 @@ function updPlayer(dt, ix, iy) {
       if (e.type === 'knight' && e.shield) { e.shield = false; e.stun = 2.2; text(e.x, e.y - e.r - 8, 'STUN!', '#F7C8FF', 18); AU.S.crit(); }
       if (e.type === 'gob' && e.st === 1) { force = true; text(e.x, e.y - e.r - 20, '입속 대시!', '#FFE38A', 22, true); }
       dealDmg(e, e.type === 'scoop' ? e.maxHp * 3 : ENEMIES[e.type].boss ? dmg * 2 : dmg, 'dash', false, force);
+      if (!e.dead && (ENEMIES[e.type].boss || e.type === 'knight' || e.type === 'slab') && bigBounce(e)) break;
       if (!e.dead && !ENEMIES[e.type].boss) { e.x += p.dvx * 0.02; e.y += p.dvy * 0.02; }
     }
-    if (p.dashT <= 0) { p.vx = p.dvx * 0.25; p.vy = p.dvy * 0.25; p.iframes = Math.max(p.iframes, 0.2); augDashEnd(); G.ride = false; }
+    if (p.dashT <= 0) { p.vx = p.dvx * 0.25; p.vy = p.dvy * 0.25; dashGrace(); augDashEnd(); G.ride = false; }
     if (Math.random() < 0.9) p.trail.push({ x: p.x, y: p.y, life: 0.25 });
   } else {
     var tvx = ix * P.speed, tvy = iy * P.speed, k = G.floor.id === 'icy' ? 2.6 : 16;
@@ -6217,7 +6222,7 @@ function step(dt, ix, iy) {
   updEnemies(dt);
   gridBuild();
   separate();
-  bumperMove(dt);
+  bumperMove(dt); bandStep(dt);
   updBumpers(dt);
   riotStep(dt);
   augStep(dt);
@@ -7019,6 +7024,59 @@ function bumperMove(dt) {
 AUGS.deliv = { t: 'tong', ko: '범퍼 배달', d: '먼 범퍼가 내 앞으로 굴러와요', icon: 'a:deliv' };
 
 /* PROTOTYPE - NOT FOR PRODUCTION
+ * GUMBALL RIOT 3D — the feel of a bounce, from players' comments (2026-12-11): a bounce is never "honest". It gets a little
+ * faster, leans towards the next gummy, squashes the marble, and leaves a moment of safety. Big enemies are bounced off
+ * instead of passed through, and one rubber band between two bumpers works like a slingshot. Rules only; loaded after bumpers.js.
+ */
+var BOUNCE = {
+  zing: 1.1, max: 1.35, lean: 0.4, reach: 430,                          // faster per bounce, at most; how much it turns to the next enemy
+  grace: { none: 0.2, bounce: 0.4, kill: 0.6, per: 0.05, max: 0.85 },   // seconds of safety after a dash
+  recharge: 0.15,                                                      // seconds off the next dash per kill (5 kills refill it anyway)
+  big: { n: 3, ext: 0.14 },                                            // bounces off big enemies per dash
+  band: { from: 6, len: [190, 540], boost: 1.35, ext: 0.22, cd: 0.4, dmg: 0.8, w: 34 }
+};
+function bandInit() { G.band = null; G.bandT = 0.2; G.bandN = 0; G.p.bigB = 0; G.p.safe = 0; }
+/* after a reflection; (nx, ny) points away from what was hit */
+function zing(nx, ny, boost) {
+  var p = G.p, v = Math.hypot(p.dvx, p.dvy) || 1, S = CFG.dash.speed, s = Math.min(S * BOUNCE.max, v * (boost || BOUNCE.zing)), dx = p.dvx / v, dy = p.dvy / v, n = query(p.x, p.y, BOUNCE.reach), best = null, bd = 1e9, i, e, ex, ey, l; p.sq = 0.2;
+  if (!G.ride) for (i = 0; i < n; i++) { e = QB[i]; if (e.dead || e.spawnT > 0.2) continue; ex = e.x - p.x; ey = e.y - p.y; l = Math.hypot(ex, ey) || 1; if (l < 60 || (ex * nx + ey * ny) / l < 0.2) continue; if (l < bd) { bd = l; best = [ex / l, ey / l]; } }
+  if (best) { dx += (best[0] - dx) * BOUNCE.lean; dy += (best[1] - dy) * BOUNCE.lean; l = Math.hypot(dx, dy); if (l < 0.2 || (dx * nx + dy * ny) / l < 0.1) { dx = best[0]; dy = best[1]; l = 1; } dx /= l; dy /= l; }
+  p.dvx = dx * s; p.dvy = dy * s; p.fx = dx; p.fy = dy;
+}
+/* a boss, a knight or a slab that survives the hit throws the marble back */
+function bigBounce(e) {
+  var p = G.p, B = BOUNCE.big, dx = p.x - e.x, dy = p.y - e.y, l = Math.hypot(dx, dy), nx, ny, dot; if (e.dead || G.ride || G.giantT > 0 || p.bigB >= B.n) return false;
+  if (l < 1) { dx = -p.dvx; dy = -p.dvy; l = Math.hypot(dx, dy) || 1; } nx = dx / l; ny = dy / l; dot = p.dvx * nx + p.dvy * ny; if (dot >= 0) return false;
+  p.bigB++; p.x = e.x + nx * (e.r + p.r + 2); p.y = e.y + ny * (e.r + p.r + 2); p.dvx -= 2 * dot * nx; p.dvy -= 2 * dot * ny; zing(nx, ny); p.dashT = Math.max(p.dashT, 0) + B.ext; p.dashId = ++G.dashCount; e.dashId = p.dashId; e.wob = 1;
+  addCombo(1); augBounce(p.x, p.y, nx, ny); AU.S.boing(3, p.x); HOOK.buzz(15); shakeAdd(0.2); ring(p.x, p.y, 8, 90, '#FFFFFF', 0.25); burst(p.x, p.y, 10, '#FFE38A', 340, 4); text(p.x, p.y - 46, '통!', '#FFE38A', 20); return true;
+}
+/* the end of a dash: a short safe moment, longer after a bounce or a kill, and the next dash comes sooner */
+function dashGrace() {
+  var p = G.p, C = BOUNCE.grace, k = G.dk, g = k > 0 ? Math.min(C.max, C.kill + C.per * (k - 1)) : G.bounceN > 0 ? C.bounce : C.none; p.iframes = Math.max(p.iframes, g); if (g > C.none) p.safe = p.safe0 = g; if (k > 0) p.dashCd = Math.max(0, p.dashCd - BOUNCE.recharge * k);
+}
+
+/* ---------- the rubber band ---------- */
+function bandOk(q) { var d = Math.hypot(q.a.x - q.b.x, q.a.y - q.b.y), L = BOUNCE.band.len; return !bumperBusy(q.a) && !bumperBusy(q.b) && d >= L[0] && d <= L[1] && G.bumpers.indexOf(q.a) >= 0 && G.bumpers.indexOf(q.b) >= 0; }
+function segDist(x, y, a, b) { var dx = b.x - a.x, dy = b.y - a.y, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - a.x - dx * t, y - a.y - dy * t); }
+function bandPick() {
+  var B = G.bumpers, p = G.p, best = null, bs = 1e9, i, j, k, q, mx, my, s; for (i = 0; i < B.length; i++) for (j = i + 1; j < B.length; j++) { q = { a: B[i], b: B[j] }; if (!bandOk(q)) continue; mx = (q.a.x + q.b.x) / 2; my = (q.a.y + q.b.y) / 2; s = Math.hypot(mx - p.x, my - p.y) + Math.hypot(mx, my) * 0.4; for (k = 0; k < B.length; k++) if (k !== i && k !== j && segDist(B[k].x, B[k].y, q.a, q.b) < 80) s += 900; if (s < bs) { bs = s; best = q; } }
+  return best ? { a: best.a, b: best.b, age: 0, w: 0, cd: 0, side: 0, hx: 0.5 } : null;
+}
+function bandStep(dt) {
+  var p = G.p, C = BOUNCE.band, q = G.band, i; if (p.safe > 0) p.safe -= dt; if (p.dashT <= 0) p.bigB = 0; if (!G.hop && p.sq > 0 && p.dashT > 0) p.sq -= dt * 0.4;
+  if (G.t < C.from) return; if (q && !bandOk(q)) { G.band = q = null; G.bandT = 0.8; } if (!q) { G.bandT -= dt; if (G.bandT <= 0) { G.bandT = 1; q = G.band = bandPick(); } if (!q) return; }
+  q.age += dt; if (q.w > 0) q.w -= dt; if (q.cd > 0) q.cd -= dt;
+  var dx = q.b.x - q.a.x, dy = q.b.y - q.a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, along = (p.x - q.a.x) * ux + (p.y - q.a.y) * uy, side = (p.x - q.a.x) * -uy + (p.y - q.a.y) * ux, was = q.side; q.side = side;
+  if (p.dashT <= 0 || G.ride || G.giantT > 0 || airborne() || q.cd > 0 || q.age < 0.3 || along < q.a.r || along > L - q.b.r || was * side > 0 || Math.abs(was) > 90) return;
+  var s = was > 0 || was === 0 && side < 0 ? 1 : -1, nx = -uy * s, ny = ux * s, dot = p.dvx * nx + p.dvy * ny; if (dot >= 0) return;
+  q.cd = C.cd; q.w = 0.6; q.s = s; q.hx = along / L; G.bandN++; p.x = q.a.x + ux * along + nx * (p.r + 3); p.y = q.a.y + uy * along + ny * (p.r + 3); q.side = s * (p.r + 3);
+  p.dvx -= 2 * dot * nx; p.dvy -= 2 * dot * ny; zing(nx, ny, C.boost); p.dashT = Math.max(p.dashT, 0) + C.ext; p.dashId = ++G.dashCount; p.bigB = 0;
+  addCombo(2); augBounce(p.x, p.y, nx, ny); AU.S.twang(p.x); HOOK.buzz([10, 20, 25]); shakeAdd(0.3); ring(p.x, p.y, 10, 130, '#B8FF6F', 0.3); burst(p.x, p.y, 16, '#B8FF6F', 420, 4); text(p.x, p.y - 50, '피융!', '#B8FF6F', 22, true);
+  for (i = 0; i < G.enemies.length; i++) { var e = G.enemies[i]; if (e.dead || ENEMIES[e.type].boss || segDist(e.x, e.y, q.a, q.b) > C.w + e.r) continue; e.armored = false; if (!ENEMIES[e.type].elite) { e.x += nx * 40; e.y += ny * 40; clampIn(e, false); } dealDmg(e, bombDmg() * C.dmg, 'bumper', true); }
+  if (!G.ev.band) { G.ev.band = 1; HOOK.small('고무줄 새총!', '대시로 고무줄에 걸리면 더 빠르게 날아가요', 'event'); }
+}
+
+/* PROTOTYPE - NOT FOR PRODUCTION
  * GUMBALL RIOT 3D — the candy wheel: every reward is decided by a spinning lollipop, nothing to press.
  * Rules only (no DOM). Slices are always the same size, so what is on the wheel IS the odds; play changes what is on it.
  * Small wheel: level-ups. Big wheel: special cards, jackpots, coin bonus. The game never slows down or stops for either.
@@ -7531,6 +7589,10 @@ function gameScene(dt) {
   for (i = 0; i < (LOWQ ? 0 : G.splats.length); i++) { var sp = G.splats[i], sa = sp.life / sp.max; U.add(FX.SPLAT, 0, sp.x, 1.2, sp.y, sp.r * 1.25, sp.r * 1.1, sp.a, pxCol(sp.col), 0.5 * sa, sp.a * 3); }
   for (i = 0; i < G.puddles.length; i++) { var pd = G.puddles[i]; U.add(FX.PUDDLE, 0, pd.x, 1.6, pd.y, pd.r, pd.r, 0, C3['#5FFFA8'], Math.min(1, pd.life / 0.4) * (i >= G.puddles.length - 3 ? 0.4 : 0.18), i * 1.7); }
   // bumpers
+  var bd = G.band; if (bd) { // the rubber band: pulled to the marble's side, then it shakes
+    var bl = Math.hypot(bd.b.x - bd.a.x, bd.b.y - bd.a.y) || 1, bux = (bd.b.x - bd.a.x) / bl, buy = (bd.b.y - bd.a.y) / bl, bw = bd.w > 0 ? Math.cos((0.6 - bd.w) * 42) * bd.w * bd.w * 150 * -(bd.s || 1) : 0, bg = Math.min(1, bd.age * 3), hx = bd.hx * bl, x0 = bd.a.x, y0 = bd.a.y, bn = 12;
+    for (k = 1; k <= bn; k++) { var bt = k / bn * bl, bo = bw * (bt < hx ? bt / hx : (bl - bt) / Math.max(1, bl - hx)), x1 = bd.a.x + bux * bt - buy * bo, y1 = bd.a.y + buy * bt + bux * bo; var sl = Math.hypot(x1 - x0, y1 - y0) * 0.6 * bg, mx = (x0 + x1) / 2, my = (y0 + y1) / 2; B.ball.put(mx, 27, my, 6, 6, sl, Math.atan2(x1 - x0, y1 - y0), C3[bd.w > 0 ? '#FFE38A' : k % 2 ? '#8CFFB0' : '#B8FF6F'], bd.w > 0 ? 0.35 : 0.1); U.add(FX.SOFT, 0, mx, 1.2, my, sl * 0.8, sl * 0.5, 0, C3['#2A0A5A'], 0.5 * bg); x0 = x1; y0 = y1; }
+  }
   for (i = 0; i < G.bumpers.length; i++) { var bm = G.bumpers[i], bh = bm.hit > 0 ? bm.hit : 0, w = 1 + bh * 0.9, bz = bm.to ? (bm.w > 0 ? Math.abs(Math.sin(t * 22)) * 4 : 8 + Math.abs(Math.sin(bm.mt * 13)) * 16) : 0; U.add(FX.GLOW, 1, bm.x, 1.4, bm.y, bm.r * 2.5, bm.r * 2.5, 0, C3['#FF7FD0'], 0.45 + bh * 2); U.add(FX.SOFT, 0, bm.x, 1, bm.y, bm.r * 1.45, bm.r * 1.45, 0, C3['#2A0A5A'], 0.55); B.bumper.put(bm.x, bz, bm.y, bm.r * w, bm.r * 0.82 * (1 - bh * 1.1 + 0.02 * Math.sin(t * 4 + i)), bm.r * w, t * 0.4 + i + (bm.spin || 0), null, Math.min(0.6, bh * 2.2)); }
   for (i = 0; i < G.bumpers.length; i++) if (G.bumpers[i].to) { // where it is going, before it goes
     bm = G.bumpers[i]; var bq = bm.to, wk = bm.w > 0 ? 1 - bm.w / bm.w0 : 1, bl = Math.hypot(bq.x - bm.x, bq.y - bm.y) || 1; U.add(FX.SOFT, 1, bq.x, 1.5, bq.y, bm.r * 1.3, bm.r * 1.3, 0, C3['#7FE8FF'], 0.4); U.add(FX.PROG, 0, bq.x, 2.3, bq.y, bm.r * 1.25, bm.r * 1.25, 0, WHITE, 0.95, wk, 0.14); U.add(FX.ARC, 0, bq.x, 2.2, bq.y, bm.r * (2 - wk * 0.7), bm.r * (2 - wk * 0.7), t * 5, C3['#7FE8FF'], 0.9, 1.1);
@@ -7654,6 +7716,7 @@ function player(dt, t, B, U, O) {
   M.add(FX.RING, 2, p.x, r + hy, p.y, r + 5, r + 5, 0, C3['#1A0E30'], 0.95, 0.2); M.add(FX.RING, 2, p.x, r + hy, p.y, r + 3, r + 3, 0, WHITE, 1, 0.11);
   U.add(FX.SPARK, 1, p.x + p.fx * (r + 26), 3, p.y + p.fy * (r + 26), 16, 16, 0, WHITE, 1);
   var hf = p.hp / P.maxHp; if (!G.won && (G.t - G.lastHurtT < 1.2 || hf < 0.35)) { M.add(FX.PROG, 0, p.x, 2.7, p.y, r + 26, r + 26, 0, C3['#1A0E30'], 0.75, 1, 0.16); M.add(FX.PROG, 0, p.x, 2.8, p.y, r + 25, r + 25, 0, C3['#FF4F7B'], 1, Math.max(0.02, hf), 0.11); } // life, right where you look
+  if (p.safe > 0 && !G.won) O.add(FX.BUBBLE, 2, p.x, r + hy, p.y, r * 1.9, r * 1.9, 0, WHITE, Math.min(1, p.safe / 0.25)); // safe for a moment after a bounce
   if (G.wound) U.add(FX.RAYS, 1, p.x, 2, p.y, r * 4, r * 4, 0, C3['#FFE38A'], 0.8);
 }
 
@@ -7974,8 +8037,6 @@ var RANK = (function () {
     return bs.reduce(function (p, b) { return p.then(function () { return put(b, r); }).then(function () { META.best[b] = r; saveMeta(); }, function (e) { if (e.status !== 403) throw e; }); }, Promise.resolve()).then(function () { for (var k in META.best) if (k !== 'all' && boards(true).indexOf(k) < 0) delete META.best[k]; saveMeta(); CACHE = {}; return bs; });
   }
   function rename() { var b = META.best || {}, cur = boards(true).filter(function (k) { return b[k]; }); CACHE = {}; return cur.reduce(function (p, k) { return p.then(function () { return put(k, b[k]).catch(function (e) { if (e.status !== 403) throw e; setTimeout(function () { put(k, b[k]).catch(function () { }); }, 11500); }); }); }, Promise.resolve()); } // changed right after a run: the server wants 10 s between writes
-  /* takes every row of this player off the boards */
-  function wipe() { return auth().then(function (tok) { return call(FS + ':commit', { writes: allBoards().map(function (b) { return { delete: DB + '/boards/' + b + '/rows/' + META.uid }; }) }, tok); }).then(function () { META.best = {}; META.bt = Date.now(); META.rankOk = 0; saveMeta(); CACHE = {}; }); }
   function val(f) { return f ? f.stringValue !== undefined ? f.stringValue : f.integerValue !== undefined ? +f.integerValue : f.booleanValue : undefined; }
   function q(board, cc, above) {
     var f = []; if (cc) f.push({ fieldFilter: { field: { fieldPath: 'c' }, op: 'EQUAL', value: { stringValue: cc } } }); if (above !== undefined) f.push({ fieldFilter: { field: { fieldPath: 's' }, op: 'GREATER_THAN', value: { integerValue: above } } });
@@ -7989,17 +8050,27 @@ var RANK = (function () {
   function placeTxt(n) { return n > 1000 ? '1,000위 밖' : n.toLocaleString('ko-KR') + '위'; }
 
   /* ---------- screens ---------- */
+  /* one window for everything about you: nickname, any password, flag. New nickname = new player, known one = continue */
   function openProfile(next, why) {
-    showModal('profile', '<div class="m-title">이름과 국기<small>' + (why || '랭킹과 도전장에 보여요') + '</small></div><div class="pf-prev" id="pfP"></div><input id="nickIn" class="nick-in" type="text" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="닉네임 (12자까지)"><div class="hint" id="nickHint"></div><input id="ccQ" class="cc-q" type="text" placeholder="나라 찾기 (예: 한국, 일본)" autocomplete="off"><div class="ccs" id="ccL"></div><div class="hint">실명 말고 별명을 쓰세요. 닉네임·국기·기록만 공개돼요.</div><div class="m-row" id="nBtns"></div>', 'login');
-    MODAL.lockT = 0; var inp = $('nickIn'), cc = META.cc || guess(), L = $('ccL'), first = ['kr', 'us', 'jp', 'cn', 'tw', 'vn', 'th', 'id', 'ph', 'in', 'gb', 'de', 'fr', 'es', 'br', 'mx', 'ca', 'au']; inp.value = META.nick || '';
+    var acct = ON && META.acct && !META.acctOut, going = false;
+    showModal('profile', '<div class="m-title">' + (acct ? '닉네임과 국기' : ON ? '닉네임 정하기' : '이름과 국기') + '<small>' + (why || (acct ? '랭킹과 도전장에 보여요' : ON ? '다른 폰에서도 같은 닉네임과 비번이면 이어져요' : '도전장에 보여요')) + '</small></div><div class="pf-prev" id="pfP"></div><form id="pfF" class="ac-f"><input id="nickIn" class="nick-in" type="text" maxlength="14" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="닉네임 (12자까지)"></form><div class="hint" id="nickHint" role="status"></div><div id="ccW" hidden><input id="ccQ" class="cc-q" type="text" placeholder="나라 찾기 (예: 한국, 일본)" autocomplete="off"><div class="ccs" id="ccL"></div></div><div class="m-row" id="nBtns"></div>', 'login');
+    MODAL.lockT = 0; var F = $('pfF'), inp = $('nickIn'), H = $('nickHint'), pw = ON ? ACCT.pwField(acct ? '비번 확인' : '비번 (1234도 괜찮아요)') : null, cc = META.cc || guess(), L = $('ccL'), first = ['kr', 'us', 'jp', 'cn', 'tw', 'vn', 'th', 'id', 'ph', 'in', 'gb', 'de', 'fr', 'es', 'br', 'mx', 'ca', 'au']; inp.value = META.nick || ''; if (pw) { if (!acct) pw.type = 'text'; F.appendChild(pw); if (acct) pw.hidden = true; } // the password is shown while it is being made: easier to remember, nothing secret is behind it
+    var tip = ON && !acct ? '실명 말고 별명으로! 비번을 잊으면 찾을 수 없어요.' : '실명 말고 별명을 쓰세요. 닉네임·국기·기록만 공개돼요.'; H.textContent = tip;
     var all = FLAGS.codes.map(function (c) { return [c, cname(c)]; }).sort(function (a, b) { var i = first.indexOf(a[0]), j = first.indexOf(b[0]); return i >= 0 || j >= 0 ? (i < 0 ? 99 : i) - (j < 0 ? 99 : j) : a[1].localeCompare(b[1], 'ko'); });
-    function prev() { var P0 = $('pfP'); P0.textContent = ''; P0.appendChild(flag(cc)); var b = el('b'); b.textContent = cleanNick(inp.value) || '닉네임'; P0.appendChild(b); }
-    function list() { var s = $('ccQ').value.trim().toLowerCase(); L.textContent = ''; all.forEach(function (a) { if (s && a[1].toLowerCase().indexOf(s) < 0 && a[0] !== s) return; var b = el('button', 'cc' + (a[0] === cc ? ' on' : '')); b.setAttribute('aria-label', a[1]); b.appendChild(flag(a[0])); var t = el('span'); t.textContent = a[1]; b.appendChild(t); b.addEventListener('click', function () { cc = a[0]; AU.S.click(); [].forEach.call(L.children, function (x) { x.classList.remove('on'); }); b.classList.add('on'); prev(); }); L.appendChild(b); }); }
-    [inp, $('ccQ')].forEach(function (x) { x.addEventListener('keydown', function (e) { e.stopPropagation(); if (x === inp && e.key === 'Enter' && !e.isComposing) ok(); }); x.addEventListener('keyup', function (e) { e.stopPropagation(); }); }); inp.addEventListener('input', prev); $('ccQ').addEventListener('input', list); prev(); list();
-    function ok() { var n = cleanNick(inp.value), bad = nickProblem(n); if (bad) { $('nickHint').textContent = bad; AU.S.deny(); return; } var ch = META.nick !== n || META.cc !== cc; META.nick = n; META.cc = cc; META.rankOk = 1; saveMeta(); AU.S.buy(); if (ch && ON) rename().catch(function () { }); (next || showTitle)(true); }
-    if (ON && META.rankOk) { var wb = btn('랭킹에서 내 기록 지우기', 'b-chrome sm', function () { if (!wb.sure) { wb.sure = 1; wb.textContent = '정말 지울까요? 한 번 더'; return; } wb.textContent = '지우는 중…'; wipe().then(function () { wb.textContent = '지웠어요'; wb.disabled = true; }, function () { wb.sure = 0; wb.textContent = '지우지 못했어요. 다시 눌러 주세요'; }); }); var wr = el('div', 'm-row'); wr.appendChild(wb); $('nBtns').before(wr); }
-    $('nBtns').appendChild(btn('확인', 'b-lime big', ok)); $('nBtns').appendChild(btn('취소', 'b-chrome', function () { (next || showTitle)(false); }));
+    function prev() { var P0 = $('pfP'); P0.textContent = ''; P0.appendChild(flag(cc)); var b = el('b'); b.textContent = cleanNick(inp.value) || '닉네임'; P0.appendChild(b); var fb = el('button', 'cc-t', '국기 바꾸기'); fb.type = 'button'; fb.addEventListener('click', function () { AU.S.click(); $('ccW').hidden = !$('ccW').hidden; }); P0.appendChild(fb); if (acct) pw.hidden = ACCT.same(cleanNick(inp.value), META.acct.n); }
+    function list() { var s = $('ccQ').value.trim().toLowerCase(); L.textContent = ''; all.forEach(function (a) { if (s && a[1].toLowerCase().indexOf(s) < 0 && a[0] !== s) return; var b = el('button', 'cc' + (a[0] === cc ? ' on' : '')); b.setAttribute('aria-label', a[1]); b.appendChild(flag(a[0])); var t = el('span'); t.textContent = a[1]; b.appendChild(t); b.addEventListener('click', function () { cc = a[0]; AU.S.click(); [].forEach.call(L.children, function (x) { x.classList.remove('on'); }); b.classList.add('on'); $('ccW').hidden = true; prev(); }); L.appendChild(b); }); }
+    [inp, $('ccQ')].forEach(function (x) { x.addEventListener('keydown', function (e) { e.stopPropagation(); }); x.addEventListener('keyup', function (e) { e.stopPropagation(); }); }); inp.addEventListener('input', prev); $('ccQ').addEventListener('input', list); prev(); list();
+    function fail(m, f) { H.textContent = m; AU.S.deny(); if (f) f.focus(); }
+    function ok() {
+      if (going) return; var n = cleanNick(inp.value), bad = nickProblem(n); if (bad) { fail(bad, inp); return; } if (pw && !pw.hidden && !pw.value) { fail(acct ? '비번을 넣어 주세요' : '비번을 아무거나 정해 주세요', pw); return; }
+      if (!ON) { META.nick = n; META.cc = cc; META.rankOk = 1; saveMeta(); AU.S.buy(); (next || showTitle)(true); return; }
+      going = true; go.disabled = true; go.textContent = '잠깐만요…'; H.textContent = ''; if (document.activeElement) document.activeElement.blur();
+      ACCT.go(n, cc, pw.value).then(function (r) { AU.S.reveal(2); if (MODAL.kind !== 'profile' || !F.isConnected) return; if (r.joined) { welcome(next); return; } (next || showTitle)(true); }, function (e) { if (!F.isConnected) return; going = false; go.disabled = false; go.textContent = '확인'; fail(ACCT.say(e)); });
+    }
+    F.addEventListener('submit', function (e) { e.preventDefault(); ok(); });
+    var go = btn('확인', 'b-lime big', ok), sub = el('button', 'pf-sub'); sub.type = 'submit'; sub.tabIndex = -1; sub.setAttribute('aria-hidden', 'true'); F.appendChild(sub); $('nBtns').appendChild(go); $('nBtns').appendChild(btn(acct || META.nick ? '취소' : '나중에', 'b-chrome', function () { if (!going) (next || showTitle)(false); }));
   }
+  function welcome(next) { showModal('profile', '<div class="m-title">어서 와요!</div><div class="pf-prev" id="pfP"></div><div class="ac-ok">이 기기의 기록과 <b>하나로 합쳤어요.</b></div><div class="ac-sum">◆ ' + META.gumdrops + ' · 스탬프 ' + Object.keys(META.stamps).length + '/' + MISSIONS.length + ' · 탈출 ' + META.wins + '회</div><div class="m-row" id="nBtns"></div>', 'login'); MODAL.lockT = 0; $('pfP').appendChild(flag(META.cc)); var b = el('b'); b.textContent = META.nick; $('pfP').appendChild(b); var f = function () { (next || showTitle)(true); }; $('nBtns').appendChild(btn('좋아요', 'b-lime big', f)); MODAL.keys = { 'enter': f }; }
   var TAB = 'all', MINE = false;
   function openRank() {
     showModal('rank', '<div class="m-title">랭킹<small id="rkMe"></small></div><div class="tabs" id="rkT"></div><div class="rk" id="rkL"></div><div class="m-row" id="rkB"></div>', 'wide'); MODAL.lockT = 0;
@@ -8027,22 +8098,22 @@ var RANK = (function () {
     function go() {
       box.textContent = ''; var l = el('span'); l.textContent = '랭킹에 올리는 중…'; box.appendChild(l);
       submit(r, daily, day).then(function (bs) { var b = bs.indexOf('all') >= 0 ? 'all' : bs.length ? bs[0] : 'all', s = bs.length ? r.s : META.best.all ? META.best.all.s : r.s; return place(b, s).then(function (n) { box.textContent = ''; box.appendChild(flag(META.cc)); var t = el('b'); t.textContent = (b === 'all' ? '전체 ' : b[0] === 'w' ? '이번 주 ' : '오늘의 런 ') + placeTxt(n); box.appendChild(t); var m = el('span'); m.textContent = bs.length ? '새 기록 ' + r.s.toLocaleString('ko-KR') + '점!' : '이번 판 ' + r.s.toLocaleString('ko-KR') + '점 · 최고 ' + s.toLocaleString('ko-KR') + '점'; box.appendChild(m); box.appendChild(btn('랭킹 보기', 'b-chrome sm', function () { overResult(function (back) { BACK = back; openRank(); }); })); if (bs.length) { AU.S.reveal(n <= 10 ? 3 : 1); box.classList.add('new'); } }); })
-        .catch(function (er) { box.textContent = ''; var t = el('span'); if (er && er.relogin) { t.textContent = '다시 로그인하면 랭킹에 올라가요'; box.appendChild(t); box.appendChild(btn('로그인', 'b-pink sm', function () { overResult(function (back) { META.acctOut = 1; ACCT.open(function () { back(); if (!META.acctOut) go(); }); }); })); return; } t.textContent = '랭킹 서버에 연결하지 못했어요'; box.appendChild(t); box.appendChild(btn('다시 시도', 'b-chrome sm', go)); });
+        .catch(function (er) { box.textContent = ''; var t = el('span'); if (er && er.relogin) { t.textContent = '비번을 다시 넣으면 랭킹에 올라가요'; box.appendChild(t); box.appendChild(btn('비번 넣기', 'b-pink sm', function () { overResult(function (back) { META.acctOut = 1; openProfile(function () { back(); if (!META.acctOut) go(); }); }); })); return; } t.textContent = '랭킹 서버에 연결하지 못했어요'; box.appendChild(t); box.appendChild(btn('다시 시도', 'b-chrome sm', go)); });
     }
     if (ready()) go(); else { var t = el('b'); t.textContent = r.s.toLocaleString('ko-KR') + '점'; box.appendChild(t); box.appendChild(btn('내 국기 걸고 랭킹에 올리기', 'b-pink', function () { overResult(function (back) { openProfile(function (ok) { back(); if (ok) go(); }, '한 번만 정하면 다음부터 자동으로 올라가요'); }); })); }
     return box;
   }
   function init() { var s = document.createElement('style'); s.textContent = '.flag{background-image:url(' + FLAGS.img + ')}'; document.head.appendChild(s); }
-  return { cleanNick: cleanNick, nickProblem: nickProblem, openProfile: openProfile, openRank: openRank, resultBox: resultBox, flag: flag, init: init, submit: submit, top: top, place: place, scoreOf: scoreOf, boards: boards, allBoards: allBoards, ready: ready, put: put, overResult: overResult, net: { call: call, auth: auth, setToken: setToken, A1: A1, FS: FS, DB: DB, key: CFGR && CFGR.key }, get on() { return ON; } };
+  return { cleanNick: cleanNick, nickProblem: nickProblem, openProfile: openProfile, openRank: openRank, resultBox: resultBox, flag: flag, init: init, submit: submit, top: top, place: place, scoreOf: scoreOf, boards: boards, allBoards: allBoards, ready: ready, put: put, rename: rename, overResult: overResult, net: { call: call, auth: auth, setToken: setToken, A1: A1, FS: FS, DB: DB, key: CFGR && CFGR.key }, get on() { return ON; } };
 })();
 
 /* PROTOTYPE - NOT FOR PRODUCTION
- * GUMBALL RIOT 3D — a real account (ID + password) on top of the guest the game already uses.
- * A guest who makes an account keeps the same player id, so the ranking rows stay. Logging in on another device joins the
- * two saves: counters are kept per device and added up, everything owned is united, so nothing is lost or counted twice.
- * The password goes to Firebase Auth only and is never stored here. Cloud save: saves/{uid}, readable by its owner only.
+ * GUMBALL RIOT 3D — the light login: a nickname and any password, one window. A new nickname is made on the spot, a known one
+ * with the right password continues. The guest of this device becomes that player (same id, same ranking rows), or is joined
+ * to it: counters are kept per device and added up, owned things are united, so nothing is lost or counted twice.
+ * Only a scrambled form of the password leaves the device (to Firebase Auth); it is never stored here. Save: saves/{uid}, owner only.
  */
-var ACCT_CFG = { domain: 'player.gumball-riot-3d.firebaseapp.com', wait: 5000, minPw: 6 };
+var ACCT_CFG = { domain: 'player.gumball-riot-3d.firebaseapp.com', wait: 5000 };
 var ACCT_TOT = ['evo', 'max', 'win', 'aug', 'duo', 'ev'], ACCT_P = ['nick', 'cc', 'rankOk', 'char', 'skin', 'tier'], ACCT_MAX = ['bestTime', 'bestKills', 'bestCombo', 'tierMax', 'tierWon'];
 var ACCT_CTR = { r: function (M, v) { if (v !== undefined) M.runs = v; return M.runs; }, w: function (M, v) { if (v !== undefined) M.wins = v; return M.wins; }, k: function (M, v) { if (v !== undefined) M.tot.kills = v; return M.tot.kills; }, m: function (M, v) { if (v !== undefined) M.tot.mimics = v; return M.tot.mimics; }, c: function (M, v) { if (v !== undefined) M.card.n = v; return M.card.n; }, e: function (M, v) { var s = spentOn(M); if (v !== undefined) M.gumdrops = Math.max(0, v - s); return M.gumdrops + s; } };
 
@@ -8085,9 +8156,14 @@ function joinSave(M, C, first) {
 /* ---------- server ---------- */
 var ACCT = (function () {
   var N = RANK.net, busy = null, timer = 0, dirty = false, hold = false, state = '';
-  var ERR = { EMAIL_EXISTS: '이미 있는 아이디예요. 내 아이디라면 ‘로그인’을 눌러 주세요.', INVALID_LOGIN_CREDENTIALS: '아이디나 비밀번호가 맞지 않아요.', EMAIL_NOT_FOUND: '아이디나 비밀번호가 맞지 않아요.', INVALID_PASSWORD: '아이디나 비밀번호가 맞지 않아요.', INVALID_EMAIL: '아이디는 영어 소문자·숫자 4~16자예요.', WEAK_PASSWORD: '비밀번호가 너무 쉬워요. 6자 이상으로 해 주세요.', PASSWORD_DOES_NOT_MEET_REQUIREMENTS: '비밀번호를 조금 더 길게 해 주세요.', QUOTA_EXCEEDED: '지금 사람이 많아요. 잠시 뒤 다시 해 주세요.', TOO_MANY_ATTEMPTS_TRY_LATER: '너무 여러 번 시도했어요. 몇 분 뒤에 다시 해 주세요.', USER_DISABLED: '쓸 수 없는 계정이에요.', OPERATION_NOT_ALLOWED: '지금은 로그인 준비 중이에요. 조금 뒤 다시 해 주세요.' };
-  function say(e) { var c = String(e && e.code || '').split(/[ :]/)[0]; return ERR[c] || '연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'; }
-  function mail(id) { return id + '@' + ACCT_CFG.domain; }
+  /* nickname and password, whatever they are, turned into something the server accepts (so "1" is fine as a password) */
+  function same(a, b) { return norm(a) === norm(b); }
+  function norm(n) { return String(n || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function sha(t) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) { return Array.from(new Uint8Array(b)).map(function (x) { return (x + 256).toString(16).slice(1); }).join(''); }); }
+  function keys(n, pw) { n = norm(n); return Promise.resolve().then(function () { return Promise.all([sha('gumball-riot/' + n), sha('gumball-riot/' + n + '/' + String(pw).normalize('NFC'))]); }).then(function (h) { return { email: 'n' + h[0].slice(0, 36) + '@' + ACCT_CFG.domain, password: h[1].slice(0, 48), returnSecureToken: true }; }); }
+  function say(e) { var c = String(e && e.code || '').split(/[ :]/)[0]; return c === 'TAKEN' ? '이미 있는 닉네임이에요. 내 거라면 비번을 다시 확인하고, 아니면 다른 닉네임으로 해 주세요.' : c === 'PW' ? '비번이 맞지 않아요.' : c === 'TOO_MANY_ATTEMPTS_TRY_LATER' || c === 'QUOTA_EXCEEDED' ? '너무 여러 번 눌렀어요. 몇 분 뒤에 다시 해 주세요.' : '연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'; }
+  function bad(code) { var e = new Error(code); e.code = code; return e; }
+  function wrong(e) { return e.status === 400 && /^(INVALID|EMAIL_NOT_FOUND|MISSING)/.test(e.code || ''); }
   function doc() { return N.DB + '/saves/' + META.uid; }
   function pull(uid, tok) { var nm = N.DB + '/saves/' + uid; return N.call(N.FS + ':batchGet', { documents: [nm] }, tok).then(function (j) { var f = j[0] && j[0].found; if (!f) return { c: null, u: null }; var o = null; try { o = JSON.parse(f.fields.v.stringValue); } catch (e) { } return { c: o, u: f.updateTime }; }); }
   function push(u, txt, tok) { return N.call(N.FS + ':commit', { writes: [{ update: { name: doc(), fields: { v: { stringValue: txt } } }, currentDocument: u ? { updateTime: u } : { exists: false }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] }] }, tok); }
@@ -8108,71 +8184,56 @@ var ACCT = (function () {
   function later(ms) { clearTimeout(timer); timer = setTimeout(function () { timer = 0; if (RUNNING) later(ACCT_CFG.wait); else sync(); }, ms); }
   function touch() { if (hold || !META.acct) return; dirty = true; if (!timer) later(ACCT_CFG.wait); }
   function on() { return RANK.on && !!META.acct; }
-  function enter(id, j) { META.acct = { id: id }; META.acctOut = 0; META.uid = j.localId; N.setToken(j); keep(); }
+  function enter(n, j) { META.acct = { n: norm(n) }; META.acctOut = 0; META.uid = j.localId; META.rankOk = 1; N.setToken(j); keep(); }
+  function rows(id) { return RANK.allBoards().map(function (b) { return { delete: N.DB + '/boards/' + b + '/rows/' + id }; }); }
 
-  /* new account: the guest of this device becomes the account, same player id, same ranking rows */
-  function signup(id, pw) { return N.auth().then(function (tok) { return N.call(N.A1 + 'accounts:signUp?key=' + N.key, { idToken: tok, email: mail(id), password: pw, returnSecureToken: true }); }).then(function (j) { META.sy = {}; enter(id, j); sync(); return { nu: true }; }); }
-  /* existing account: join the saves, carry better ranking runs over, then remove the guest's rows */
-  function login(id, pw, apart) {
-    var again = META.acct && META.acct.id === id, guest = !apart && !META.acct && META.uid && STORE.get('gumballriot3d_rt') ? N.auth().then(function (t) { return { uid: META.uid, tok: t, ok: META.rankOk }; }, function () { return null; }) : Promise.resolve(null);
-    return guest.then(function (g) { return N.call(N.A1 + 'accounts:signInWithPassword?key=' + N.key, { email: mail(id), password: pw, returnSecureToken: true }).then(function (j) { return pull(j.localId, j.idToken).then(function (r) {
-      if (RUNNING) throw new Error('busy'); if (apart && !META.acct) { STORE.set('gumballriot3d_guest', JSON.stringify({ m: META, rt: STORE.get('gumballriot3d_rt') })); blank(); } var mine = META.best || {}, had = META.runs > 0, cb = obj(r.c && r.c.best), cur = RANK.boards(true), up; if (g && g.uid === j.localId) g = null;
-      if (r.c) joinSave(META, r.c, !again); else META.sy = {};
-      up = g && g.ok ? cur.filter(function (b) { return mine[b] && META.best[b] === mine[b]; }) : []; enter(id, j); if (!META.nick) up = [];
-      if (META.rankOk !== 1 && up.length) META.rankOk = 1; keep(); sync();
-      if (g) up.reduce(function (p, b) { return p.then(function () { return RANK.put(b, mine[b]).catch(function (e) { if (e.status !== 403) throw e; return new Promise(function (ok) { setTimeout(ok, 11000); }).then(function () { return RANK.put(b, mine[b]); }); }); }); }, Promise.resolve()).then(function () { return N.call(N.FS + ':commit', { writes: RANK.allBoards().map(function (b) { return { delete: N.DB + '/boards/' + b + '/rows/' + g.uid }; }) }, g.tok); }).then(function () { return N.call(N.A1 + 'accounts:delete?key=' + N.key, { idToken: g.tok }); }).catch(function () { up.forEach(function (b) { if (cb[b]) META.best[b] = cb[b]; }); keep(); });
+  /* the only door: n = nickname, cc = flag, pw = password */
+  function go(n, cc, pw) { return keys(n, pw).then(function (k) { if (META.acct && !META.acctOut) return rename(n, cc, pw, k); return N.auth().catch(function (e) { if (e.relogin) return null; throw e; }).then(function (tok) { if (!tok) return login(n, k); return N.call(N.A1 + 'accounts:signUp?key=' + N.key, Object.assign({ idToken: tok }, k)).then(function (j) { var ch = META.nick !== n || META.cc !== cc; META.nick = n; META.cc = cc; META.sy = {}; enter(n, j); if (ch) RANK.rename().catch(function () { }); sync(); return { nu: true }; }, function (e) { if (/^EMAIL_EXISTS/.test(e.code || '')) return login(n, k); throw e; }); }); }); }
+  /* known nickname: join the saves, carry better ranking runs over, then remove the guest's rows */
+  function login(n, k) {
+    var again = META.acct && same(META.acct.n, n), guest = !META.acct && META.uid && STORE.get('gumballriot3d_rt') ? N.auth().then(function (t) { return { uid: META.uid, tok: t, ok: META.rankOk }; }, function () { return null; }) : Promise.resolve(null);
+    return guest.then(function (g) { return N.call(N.A1 + 'accounts:signInWithPassword?key=' + N.key, k).then(null, function (e) { throw wrong(e) ? bad('TAKEN') : e; }).then(function (j) { return pull(j.localId, j.idToken).then(function (r) {
+      if (RUNNING) throw bad('busy'); var mine = META.best || {}, had = META.runs > 0, cb = obj(r.c && r.c.best), cur = RANK.boards(true), up; if (g && g.uid === j.localId) g = null;
+      if (r.c) joinSave(META, r.c, !again); else { META.nick = n; META.sy = {}; } up = g && g.ok ? cur.filter(function (b) { return mine[b] && META.best[b] === mine[b]; }) : []; enter(n, j); sync();
+      if (g) carry(up, mine).then(function () { return N.call(N.FS + ':commit', { writes: rows(g.uid) }, g.tok); }).then(function () { return N.call(N.A1 + 'accounts:delete?key=' + N.key, { idToken: g.tok }); }).catch(function () { up.forEach(function (b) { if (cb[b]) META.best[b] = cb[b]; }); keep(); });
       return { joined: !!(had && r.c) };
     }); }); });
   }
-  function fill(b) { for (var k in META) delete META[k]; for (k in b) META[k] = b[k]; }
-  function blank() { var s = META.seen; fill(JSON.parse(BLANK_META)); META.seen = s; migrateMeta(); }
-  /* the account leaves this device; a guest that was set aside at login comes back */
-  function forget() { hold = true; var g = null; try { g = JSON.parse(STORE.get('gumballriot3d_guest') || 'null'); } catch (e) { } blank(); N.setToken(null); if (g && g.m) { var b = JSON.parse(BLANK_META), s = META.seen; for (var k in g.m) b[k] = g.m[k]; fill(b); for (k in s) META.seen[k] = s[k]; migrateMeta(); if (g.rt) STORE.set('gumballriot3d_rt', g.rt); } STORE.set('gumballriot3d_guest', ''); saveMeta(); hold = false; dirty = false; clearTimeout(timer); timer = 0; state = ''; }
+  function carry(bs, best) { return bs.reduce(function (p, b) { return p.then(function () { var f = function (left) { return RANK.put(b, best[b]).catch(function (e) { if (e.status !== 403 || !left) throw e; return new Promise(function (ok) { setTimeout(ok, 11000); }).then(function () { return f(left - 1); }); }); }; return f(2); }); }, Promise.resolve()); } // the server wants 10 s between writes
+  /* a new nickname is a new key: same password, everything moves over, the old nickname becomes free */
+  function rename(n, cc, pw, k) {
+    if (same(n, META.acct.n)) { META.nick = n; META.cc = cc; keep(); touch(); return RANK.rename().catch(function () { }).then(function () { return {}; }); }
+    return keys(META.acct.n, pw).then(function (k0) { return N.call(N.A1 + 'accounts:signInWithPassword?key=' + N.key, k0).then(null, function (e) { throw wrong(e) ? bad('PW') : e; }); }).then(function (old) { return N.call(N.A1 + 'accounts:signUp?key=' + N.key, k).then(null, function (e) { throw /^EMAIL_EXISTS/.test(e.code || '') ? bad('TAKEN') : e; }).then(function (j) {
+      META.nick = n; META.cc = cc; META.sy = {}; enter(n, j); var cur = RANK.boards(true).filter(function (b) { return META.best && META.best[b]; });
+      return sync().then(function (ok) { if (!ok) return {}; return carry(cur, META.best).then(function () { return N.call(N.FS + ':commit', { writes: rows(old.localId).concat([{ delete: N.DB + '/saves/' + old.localId }]) }, old.idToken); }).then(function () { return N.call(N.A1 + 'accounts:delete?key=' + N.key, { idToken: old.idToken }); }).catch(function () { }).then(function () { return {}; }); });
+    }); });
+  }
+  function forget() { var s = META.seen; hold = true; for (var k in META) delete META[k]; var b = JSON.parse(BLANK_META); for (k in b) META[k] = b[k]; META.seen = s; migrateMeta(); N.setToken(null); saveMeta(); hold = false; dirty = false; clearTimeout(timer); timer = 0; state = ''; }
   function logout(force) { return (force || META.acctOut ? Promise.resolve(true) : busy ? busy.then(sync) : sync()).then(function (ok) { if (!ok && !force) return false; forget(); return true; }); }
   /* takes everything off the server; the progress on this device stays, as a guest */
   function remove(pw) {
-    return N.call(N.A1 + 'accounts:signInWithPassword?key=' + N.key, { email: mail(META.acct.id), password: pw, returnSecureToken: true }).then(function (j) {
-      return N.call(N.FS + ':commit', { writes: RANK.allBoards().map(function (b) { return { delete: N.DB + '/boards/' + b + '/rows/' + j.localId }; }).concat([{ delete: N.DB + '/saves/' + j.localId }]) }, j.idToken).then(function () { return N.call(N.A1 + 'accounts:delete?key=' + N.key, { idToken: j.idToken }); });
+    return keys(META.acct.n, pw).then(function (k) { return N.call(N.A1 + 'accounts:signInWithPassword?key=' + N.key, k).then(null, function (e) { throw wrong(e) ? bad('PW') : e; }); }).then(function (j) {
+      return N.call(N.FS + ':commit', { writes: rows(j.localId).concat([{ delete: N.DB + '/saves/' + j.localId }]) }, j.idToken).then(function () { return N.call(N.A1 + 'accounts:delete?key=' + N.key, { idToken: j.idToken }); });
     }).then(function () { delete META.acct; delete META.uid; META.best = {}; META.rankOk = 0; META.sy = {}; META.acctOut = 0; N.setToken(null); keep(); });
   }
 
-  /* ---------- screens ---------- */
-  function ago() { if (META.acctOut) return '다시 로그인해 주세요'; if (state === 'wait' || busy) return '저장하는 중…'; if (state === 'bad') return '아직 저장 못 했어요. 자동으로 다시 해요'; var m = Math.floor((Date.now() - (META.syncAt || 0)) / 60000); return !META.syncAt ? '곧 저장돼요' : m < 1 ? '방금 저장했어요' : m < 60 ? m + '분 전에 저장했어요' : '저장돼 있어요'; }
-  function field(type, ph, ac) { var i = el('input', 'nick-in ac-in'); i.type = type; i.placeholder = ph; i.setAttribute('aria-label', ph); i.autocomplete = ac; i.setAttribute('autocapitalize', 'off'); i.spellcheck = false; i.maxLength = type === 'text' ? 16 : 64; i.addEventListener('keyup', function (e) { e.stopPropagation(); }); i.addEventListener('keydown', function (e) { e.stopPropagation(); }); return i; }
-  /* tab: 'new' or 'in'; next() is called when the window is done */
-  function open(next, tab) {
-    next = next || showTitle; if (META.acct && !META.acctOut) return panel(next); tab = META.acctOut ? 'in' : tab || (META.seenAcc ? 'in' : 'new'); var mk = tab === 'new', going = false;
-    showModal('account', '<div class="m-title">' + (mk ? '새 계정 만들기' : '로그인') + '<small>' + (mk ? (META.runs ? '지금까지의 기록을 그대로 이어 가요' : '다른 기기에서도 이어서 할 수 있어요') : '저장해 둔 기록을 불러와요') + '</small></div><div class="tabs" id="acT"></div><form id="acF" class="ac-f"></form><div class="hint" id="acH" role="status"></div><div class="m-row" id="acB"></div>', 'login'); MODAL.lockT = 0;
-    if (!META.acctOut) [['new', '새 계정'], ['in', '로그인']].forEach(function (x) { var t = el('button', 'tab' + (x[0] === tab ? ' on' : ''), x[1]); t.type = 'button'; t.addEventListener('click', function () { if (going) return; AU.S.click(); open(next, x[0]); }); $('acT').appendChild(t); });
-    var F = $('acF'), id = field('text', '아이디 (영어·숫자 4~16자)', 'username'), pw = field('password', '비밀번호 (' + ACCT_CFG.minPw + '자 이상)', mk ? 'new-password' : 'current-password'), eye = el('button', 'ac-eye', '보기'), pr = el('div', 'ac-pw'), go = el('button', 'btn b-lime big', mk ? '만들고 시작' : '로그인'), H = $('acH');
-    id.name = 'username'; pw.name = 'password'; eye.type = 'button'; go.type = 'submit'; if (META.acctOut) id.value = META.acct.id; eye.addEventListener('click', function () { var s = pw.type === 'password'; pw.type = s ? 'text' : 'password'; eye.textContent = s ? '숨기기' : '보기'; }); pr.appendChild(pw); pr.appendChild(eye); F.appendChild(id); F.appendChild(pr); var jn = null; if (!mk && !META.acctOut && META.runs) { var jl = el('label', 'ac-j', '<input type="checkbox" checked><span>이 기기에서 한 기록(' + num(META.runs) + '판)도 내 계정에 합치기</span>'); jn = jl.querySelector('input'); F.appendChild(jl); } F.appendChild(go);
-    H.textContent = mk ? '이메일은 받지 않아요. 그래서 비밀번호를 잊으면 찾을 수 없으니 꼭 적어 두세요!' : ''; if (mk) H.appendChild(el('small', 'ac-s', '다른 곳에서 쓰는 비밀번호는 쓰지 마세요. 아이디와 게임 기록만 저장하고, 언제든 지울 수 있어요.'));
-    F.addEventListener('submit', function (e) {
-      e.preventDefault(); if (going) return; var v = id.value.trim().toLowerCase(), p = pw.value; id.value = v;
-      if (!/^[a-z0-9_]{4,16}$/.test(v)) { H.textContent = '아이디는 영어와 숫자로 4~16자예요.'; AU.S.deny(); id.focus(); return; } if (p.length < ACCT_CFG.minPw) { H.textContent = '비밀번호는 ' + ACCT_CFG.minPw + '자 이상이에요.'; AU.S.deny(); pw.focus(); return; } if (mk && p.toLowerCase() === v) { H.textContent = '아이디와 다른 비밀번호로 해 주세요.'; AU.S.deny(); return; }
-      going = true; go.disabled = true; go.textContent = '잠깐만요…'; H.textContent = ''; document.activeElement && document.activeElement.blur();
-      (mk ? signup(v, p) : login(v, p, jn && !jn.checked)).then(function (r) { META.seenAcc = 1; keep(); AU.S.reveal(2); if (MODAL.kind !== 'account') return; done(next, mk, r); }, function (er) { going = false; go.disabled = false; go.textContent = mk ? '만들고 시작' : '로그인'; H.textContent = say(er); AU.S.deny(); });
-    });
-    $('acB').appendChild(btn(META.acctOut ? '나중에' : '로그인 없이 하기', 'b-chrome', function () { if (!going) next(); }));
-  }
-  function done(next, mk, r) {
-    if (!META.nick || !META.cc) return RANK.openProfile(function () { next(); }, '마지막이에요! 게임에서 쓸 별명과 국기');
-    showModal('account', '<div class="m-title">' + (mk ? '계정이 생겼어요!' : '어서 와요!') + '<small id="acW"></small></div><div class="ac-ok">' + (mk ? '지금까지의 기록을 모두 옮겼어요.<br>다른 기기에서 같은 아이디로 로그인하면 이어져요.' : r.joined ? '이 기기의 기록과 계정 기록을 <b>하나로 합쳤어요.</b>' : '저장해 둔 기록을 불러왔어요.') + '</div><div class="ac-sum">◆ ' + META.gumdrops + ' · 스탬프 ' + Object.keys(META.stamps).length + '/' + MISSIONS.length + ' · 탈출 ' + META.wins + '회</div><div class="m-row" id="acB"></div>', 'login'); MODAL.lockT = 0;
-    $('acW').textContent = META.nick + ' 님'; $('acB').appendChild(btn('좋아요', 'b-lime big', next)); MODAL.keys = { 'enter': next };
-  }
+  /* ---------- screens (the login window itself is RANK.openProfile) ---------- */
+  function ago() { if (state === 'wait' || busy) return '저장하는 중…'; if (state === 'bad') return '아직 저장 못 했어요. 자동으로 다시 해요'; return '저장돼 있어요. 다른 폰에서도 이 닉네임과 비번이면 이어져요'; }
+  function open(next) { next = next || showTitle; if (META.acct && !META.acctOut) panel(next); else RANK.openProfile(function () { next(); }); }
   function panel(next) {
-    showModal('account', '<div class="m-title">내 계정<small id="acW"></small></div><div class="pf-prev" id="acP"></div><div class="ac-sum">◆ ' + META.gumdrops + ' · 스탬프 ' + Object.keys(META.stamps).length + '/' + MISSIONS.length + ' · 탈출 ' + META.wins + '회</div><div class="hint" id="acH" role="status"></div><div class="m-col" id="acB"></div>', 'login'); MODAL.lockT = 0;
-    $('acW').textContent = '아이디 ' + META.acct.id; $('acP').appendChild(RANK.flag(META.cc || 'kr')); var b = el('b'); b.textContent = META.nick || '닉네임 없음'; $('acP').appendChild(b); $('acH').textContent = ago(); sync().then(function () { if ($('acH') && MODAL.kind === 'account' && $('acH').isConnected) $('acH').textContent = ago(); });
-    var B = $('acB'), H = $('acH'); B.appendChild(btn('돌아가기', 'b-lime', next)); B.appendChild(btn('이름·국기 바꾸기', 'b-chrome', function () { RANK.openProfile(function () { panel(next); }); }));
-    var lo = btn('로그아웃', 'b-chrome', function () { lo.disabled = true; H.textContent = '저장하고 나가는 중…'; logout(lo.sure).then(function (ok) { if (ok) { showTitle(); return; } lo.disabled = false; lo.sure = 1; lo.textContent = '저장 없이 로그아웃'; H.textContent = '인터넷이 안 돼서 저장하지 못했어요. 그래도 나가면 저장 안 된 기록은 사라져요.'; }); }); B.appendChild(lo); B.appendChild(el('small', 'ac-s', '' + (STORE.get('gumballriot3d_guest') ? '로그아웃하면 이 기기에 있던 손님 기록으로 돌아가요.' : '로그아웃하면 이 기기는 처음 상태가 되고, 기록은 계정에 남아요.')));
-    var dl = el('button', 'ac-del', '계정 지우기'); dl.type = 'button'; dl.addEventListener('click', function () { dl.remove(); var f = el('form', 'ac-f'), p = field('password', '비밀번호를 한 번 더', 'current-password'), g = el('button', 'btn b-red sm', '영원히 지우기'); g.type = 'submit'; f.appendChild(p); f.appendChild(g); B.appendChild(f); H.textContent = '계정, 저장 기록, 랭킹 기록이 서버에서 모두 지워져요. 되돌릴 수 없어요. 이 기기의 기록은 남아요.'; f.addEventListener('submit', function (e) { e.preventDefault(); if (g.disabled) return; g.disabled = true; H.textContent = '지우는 중…'; remove(p.value).then(function () { showTitle(); }, function (er) { g.disabled = false; H.textContent = say(er); }); }); }); B.appendChild(dl);
+    showModal('account', '<div class="m-title">내 기록</div><div class="pf-prev" id="acP"></div><div class="ac-sum">◆ ' + META.gumdrops + ' · 스탬프 ' + Object.keys(META.stamps).length + '/' + MISSIONS.length + ' · 탈출 ' + META.wins + '회</div><div class="hint" id="acH" role="status"></div><div class="m-col" id="acB"></div>', 'login'); MODAL.lockT = 0;
+    $('acP').appendChild(RANK.flag(META.cc || 'kr')); var b = el('b'); b.textContent = META.nick; $('acP').appendChild(b); $('acH').textContent = ago(); sync().then(function () { if (MODAL.kind === 'account' && $('acH')) $('acH').textContent = ago(); });
+    var B = $('acB'), H = $('acH'); B.appendChild(btn('돌아가기', 'b-lime', next)); B.appendChild(btn('닉네임·국기 바꾸기', 'b-chrome', function () { RANK.openProfile(function () { panel(next); }); }));
+    var lo = btn('로그아웃', 'b-chrome', function () { lo.disabled = true; H.textContent = '저장하고 나가는 중…'; logout(lo.sure).then(function (ok) { if (ok) { showTitle(); return; } lo.disabled = false; lo.sure = 1; lo.textContent = '저장 없이 로그아웃'; H.textContent = '인터넷이 안 돼서 저장하지 못했어요. 그래도 나가면 저장 안 된 기록은 사라져요.'; }); }); B.appendChild(lo);
+    var dl = el('button', 'ac-del', '내 기록 모두 지우기'); dl.type = 'button'; dl.addEventListener('click', function () { dl.remove(); var f = el('form', 'ac-f'), p = pwField('비번'), g = el('button', 'btn b-red sm', '영원히 지우기'); g.type = 'submit'; f.appendChild(p); f.appendChild(g); B.appendChild(f); H.textContent = '서버의 저장 기록과 랭킹 기록이 모두 지워져요. 되돌릴 수 없어요.'; f.addEventListener('submit', function (e) { e.preventDefault(); if (g.disabled) return; g.disabled = true; H.textContent = '지우는 중…'; remove(p.value).then(function () { showTitle(); }, function (er) { g.disabled = false; H.textContent = say(er); }); }); }); B.appendChild(dl);
   }
+  function pwField(ph) { var i = el('input', 'nick-in ac-in'); i.type = 'password'; i.placeholder = ph; i.maxLength = 40; i.autocomplete = 'current-password'; i.setAttribute('aria-label', ph); ['keydown', 'keyup'].forEach(function (k) { i.addEventListener(k, function (e) { e.stopPropagation(); }); }); return i; }
   /* the pill on the title: who is playing, and the way in */
   function chip() {
-    var c = el('button', 'ac-chip' + (META.acct ? ' in' : '')); c.appendChild(RANK.flag(META.cc || 'kr')); var n = el('b'); n.textContent = META.nick || (META.acct ? META.acct.id : '손님'); c.appendChild(n); c.appendChild(el('span', '', META.acctOut ? '다시 로그인' : META.acct ? '내 계정' : '로그인 · 기록 저장')); c.addEventListener('click', function (e) { e.stopPropagation(); AU.S.click(); open(showTitle); }); return c;
+    var c = el('button', 'ac-chip' + (META.acct && !META.acctOut ? ' in' : '')); c.appendChild(RANK.flag(META.cc || 'kr')); var n = el('b'); n.textContent = META.nick || '손님'; c.appendChild(n); c.appendChild(el('span', '', META.acct && !META.acctOut ? '내 기록' : META.acctOut ? '비번 다시 넣기' : META.nick ? '비번 정하고 저장' : '닉네임 정하기')); c.addEventListener('click', function (e) { e.stopPropagation(); AU.S.click(); open(showTitle); }); return c;
   }
   function init() { if (!on()) return; setTimeout(sync, 400); document.addEventListener('visibilitychange', function () { if (document.hidden && dirty && !RUNNING) sync(); }); }
-  return { open: open, chip: chip, sync: sync, touch: touch, init: init, signup: signup, login: login, logout: logout, remove: remove, get on() { return on(); }, get state() { return state; } };
+  return { open: open, chip: chip, sync: sync, touch: touch, init: init, go: go, say: say, same: same, pwField: pwField, logout: logout, remove: remove, get on() { return on(); }, get state() { return state; } };
 })();
 
 /* PROTOTYPE - NOT FOR PRODUCTION
@@ -8329,6 +8390,10 @@ var GUIDE = [
   { t: '색깔 약속', s: '빨간 표시는 피하고, 연두색·금색 표시로는 가세요.', who: 'kung_point', d: function (g, t) {
     var p = 0.9 + 0.1 * Math.sin(t * 8); gRing(g, 92, 92, 52 * p, '#FF1744', 7); gPic(g, 'ebul', 72, 78, 30); gPic(g, 'ebul', 112, 92, 30); gPic(g, 'ebul', 86, 116, 30); gTag(g, 92, 24, '피하기', '#FF8FA8');
     gRing(g, 246, 92, 52 * p, '#B8FF6F', 7); gPic(g, 'coin', 226, 84, 30); gPic(g, 'coin', 264, 80, 30); gPic(g, 'heart', 246, 114, 34); gTag(g, 246, 24, '가기', '#D8FFB0'); } },
+  { t: '통통 튕기기', s: '큰 적과 고무줄에도 튕겨요. 튕긴 뒤에는 잠깐 안전해요!', who: 'rami_stomp', d: function (g, t) {
+    var c = t % 3.2, A = [40, 146], B = [150, 78], C = [282, 120], s, x, y, w = c > 0.8 && c < 1.5 ? Math.sin((c - 0.8) * 40) * (1.5 - c) * 18 : 0; gPic(g, 'bumper', 92, 40, 46); gPic(g, 'bumper', 208, 52, 46); g.lineCap = 'round'; [['#1A0E30', 11], ['#B8FF6F', 6]].forEach(function (q) { g.strokeStyle = q[0]; g.lineWidth = q[1]; g.beginPath(); g.moveTo(112, 44); g.quadraticCurveTo(150, 52 + w, 188, 50); g.stroke(); });
+    gPic(g, 'crank', 300, 92, 84, c > 1.6 && c < 1.8 ? 1.12 : 1); if (c < 0.8) { s = c / 0.8; x = A[0] + (B[0] - A[0]) * s; y = A[1] + (B[1] - 10 - A[1]) * s; } else if (c < 1.6) { s = (c - 0.8) / 0.8; x = B[0] + (C[0] - 34 - B[0]) * s; y = B[1] - 10 + (C[1] - B[1] + 10) * s; } else { s = Math.min(1, (c - 1.6) / 0.7); x = C[0] - 34 - 110 * s; y = C[1] + 24 * s; }
+    gMe(g, x, y, 30); if (c > 2.2) { g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 25, 0, TAU); g.stroke(); } gTag(g, 160, 18, c < 0.8 ? '' : c < 1.6 ? '피융!' : c < 2.2 ? '통!' : '잠깐 안전', c < 1.6 ? '#B8FF6F' : '#FFE38A'); } },
   { t: '아이스크림 대장', s: '대장이 친구들을 방울로 지켜요. 대장부터 대시!', who: 'kung_stomp', d: function (g, t) {
     var c = t % 3.4, hit = c > 1.7, x = 30 + Math.min(1, c / 1.7) * 180, i; for (i = 0; i < 6; i++) { var a = i / 6 * TAU + 0.3, ex = 226 + Math.cos(a) * 74, ey = 98 + Math.sin(a) * 44; gPic(g, 'hopper', ex, ey, 34); if (!hit) { g.fillStyle = 'rgba(127,232,255,.28)'; g.strokeStyle = '#BFF6FF'; g.lineWidth = 3; g.beginPath(); g.arc(ex, ey, 22, 0, TAU); g.fill(); g.stroke(); } else gPop(g, ex, ey, (c - 1.7) * 1.5, '#BFF6FF'); }
     if (!hit) { gRing(g, 226, 98, 31, '#B8FF6F', 5); gPic(g, 'scoop', 226, 90, 72); if (c > 1.2) { g.strokeStyle = 'rgba(127,240,255,.8)'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(30, 98); g.lineTo(x, 98); g.stroke(); } } else gPop(g, 226, 90, (c - 1.7) * 1.2, '#FFE38A'); gMe(g, hit ? 226 : x, 98, 30); gTag(g, 170, 20, hit ? '대장 펑!' : '대장부터!', hit ? '#FFE38A' : '#B8FF6F'); } },
@@ -8385,7 +8450,7 @@ function openHow(go) {
 }
 var GD = { i: 0, raf: 0 };
 function openHelp(from) {
-  showModal('help', '<div class="m-title">어떻게 하나요?</div><div class="guide"><div class="g-stage"><canvas id="gCv"></canvas><img id="gWho" alt=""></div><div class="g-cap"><b id="gT"></b><span id="gS"></span></div><div class="g-nav"><button class="btn b-chrome sm" id="gP" aria-label="이전">◀</button><div id="gDots"></div><button class="btn b-lime sm" id="gN" aria-label="다음">▶</button></div></div><div class="m-row" id="hBtns"></div>', 'wide gmodal');
+  showModal('help', '<div class="m-title">어떻게 하나요?</div><div class="guide"><div class="g-stage"><canvas id="gCv"></canvas><img id="gWho" alt=""></div><div class="g-cap"><b id="gT"></b><span id="gS"></span></div><div class="g-nav"><button class="btn b-chrome sm" id="gP" aria-label="이전">◀</button><div id="gDots"></div><button class="btn b-lime sm" id="gN" aria-label="다음">▶</button></div></div><div class="m-row" id="hBtns"></div><div class="thx">의견으로 도와주신 분: _appcellent_ 님 (Threads)</div>', 'wide gmodal');
   MODAL.lockT = 0; MODAL.from = from; GD.i = 0; var cv = $('gCv'), g = cv.getContext('2d'), t0 = performance.now(), dots = $('gDots'), sx = 0;
   GUIDE.forEach(function (_, i) { var d = el('button', 'g-dot'); d.setAttribute('aria-label', (i + 1) + '쪽'); d.addEventListener('click', function () { go(i); }); dots.appendChild(d); });
   function go(i) { GD.i = (i + GUIDE.length) % GUIDE.length; var p = GUIDE[GD.i]; $('gT').textContent = p.t; $('gS').textContent = p.s; var w = $('gWho'); w.src = CHEER.img(p.who); w.className = ''; void w.offsetWidth; w.className = 'pop'; [].forEach.call(dots.children, function (d, k) { d.className = 'g-dot' + (k === GD.i ? ' on' : ''); }); t0 = performance.now(); AU.S.click(); }
