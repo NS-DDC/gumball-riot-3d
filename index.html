@@ -402,6 +402,35 @@ html.ori{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-ar
 #wheelL{left:0!important;right:0;margin:0 auto;width:fit-content;transform:translateY(-8px) scale(.9)}#wheelL.on{transform:none}
 @media (max-width:520px){body.whl #loadout,body.whl #shine{opacity:0}#loadout,#shine{transition:opacity .15s}}
 @media (max-height:500px) and (min-width:521px){#wheelL.big,body.boss #wheelL.big{left:14%!important}}
+
+/* ---- phones, smaller everything: the HUD takes 58 px instead of 84, corners stay free ---- */
+@media (max-width:520px){
+#hudTop{margin:3px 5px 3px;padding:2px 4px 2px 9px;border-radius:17px;border-width:1.5px;gap:6px}#hpBar{height:12px;border-width:1.5px}#hpTxt{font-size:10px;min-width:46px}#timer{font-size:15px;letter-spacing:0;padding:0 9px;border-width:1.5px}#coins{font-size:12px!important}#coinBox i{width:54px;height:4px}#coinP{font-size:12px}#rightBox{gap:5px}
+#pauseBtn{position:relative;width:32px;height:32px;font-size:10px;box-shadow:0 2px 0 var(--ink),inset 0 2px 0 #fff}#pauseBtn::after{content:"";position:absolute;inset:-9px}
+#xpBar{height:10px;margin:0 8px;border-width:1.5px}#lvTxt{font-size:9px;top:-2.5px;right:5px}
+#bossBar{margin-top:3px;width:80vw;position:relative}#bossName{position:absolute;left:0;right:0;top:0;font-size:10px;line-height:13px;letter-spacing:0;z-index:1}.bb{height:13px;border-width:1.5px}
+#evBar,body.boss #evBar{left:24px;right:24px;top:calc(62px + env(safe-area-inset-top));padding:2px 8px 3px;border-width:1.5px;border-radius:11px;box-shadow:0 2px 0 var(--ink);font-size:11px}body.boss #evBar{top:calc(82px + env(safe-area-inset-top))}#evBar b{font-size:12px}#evBar em{font-size:11px}#evBar i{height:3px;margin-top:2px}#evW{font-size:10px}
+#combo,body.boss #combo{top:calc(98px + env(safe-area-inset-top));right:8px;max-width:88px}body.boss #combo{top:calc(118px + env(safe-area-inset-top))}#combo b{font-size:20px}#gradeN{font-size:9px!important;padding:1px 7px!important;border-width:1.5px!important}#comboMul{font-size:9px}#holoMeter{width:62px!important;height:5px!important}
+#loadout,body.boss #loadout{top:calc(98px + env(safe-area-inset-top));left:8px;gap:2px;max-width:150px;flex-wrap:wrap}body.boss #loadout{top:calc(118px + env(safe-area-inset-top))}#loadout .lo.au{width:19px;height:19px;border-width:1.5px}
+#shine,body.boss #shine{top:auto;bottom:calc(58px + env(safe-area-inset-bottom));left:8px;padding:1px 7px;font-size:9px;border-width:1.5px}#shine b{font-size:10px}
+#riotBox{left:8px;bottom:calc(10px + env(safe-area-inset-bottom));gap:4px}#pot{display:flex;align-items:baseline;gap:5px;padding:2px 8px;border-width:2px;border-radius:10px;box-shadow:0 2px 0 var(--ink)}#pot small{font-size:8px;letter-spacing:0}#pot b{font-size:13px}#lamps{padding:1px 7px;gap:4px;font-size:10px;border-width:1.5px}#lamps i{width:10px;height:10px;border-width:1.5px}#lamps b{font-size:10px}body.lefty #riotBox{right:8px}body.lefty #shine{left:auto;right:8px}
+.wh-p{width:16px;height:16px;margin-left:-8px;top:-7px;border-width:2px}#wheel.big .wh-p{width:23px;height:23px;margin-left:-11.5px;top:-10px;border-width:2.5px}.wh::before{transform:translateY(3px)}#wheelT{font-size:11px}
+#wheelL{padding:3px 11px 4px 5px;gap:6px;border-width:2px;border-radius:13px;box-shadow:0 0 0 2.5px var(--wc,#fff),0 3px 0 2.5px var(--ink);max-width:80vw}#wheelL img,#wheelL.big img{width:30px;height:30px}#wheelL b,#wheelL.big b{font-size:13.5px}#wheelL small,#wheelL.big small{font-size:11.5px}#wheelL em{font-size:10px;border-width:1.5px;padding:0 5px;margin:0 0 1px}#wheelL.wait{padding:3px 12px}
+.b-t{font-size:clamp(17px,5.2vw,22px)!important}.b-s{font-size:11px;padding:3px 9px!important;border-width:1.5px!important}#banner{top:30%}
+.cheer{width:92px;bottom:118px}.cheer .say{font-size:12px;-webkit-text-stroke-width:4px}#tip{font-size:12px;padding:6px 11px;bottom:118px!important}
+.btn{border-width:2.5px;box-shadow:0 3px 0 var(--ink),inset 0 2px 0 rgba(255,255,255,.8);font-size:14px;padding:9px 15px}.btn.big{font-size:18px;padding:11px 20px}.modal{border-width:3px;padding:12px;border-radius:22px}.m-title{font-size:22px}
+.modal.title .m-col{gap:7px}.modal.title .logo-sub{font-size:15px;padding:3px 14px}.tiers{padding:4px 8px;border-width:1.5px}.tier{min-height:36px;min-width:36px;font-size:13px}.ori-b{min-height:34px;font-size:13px;border-width:2px;padding:3px 11px;box-shadow:0 2px 0 var(--ink)}.modal.title .m-row .btn{min-height:34px;padding:5px 10px;font-size:12px}.t-stats{font-size:11px}
+.r-row{padding:3px 9px;border-width:1.5px}.card{min-height:170px}
+}
+@media (max-height:500px) and (min-width:521px){
+#hudTop{margin:2px 6px;padding:1px 4px 1px 10px;border-radius:16px}#hpBar{height:12px}#timer{font-size:15px!important}#coins{font-size:12px!important}#pauseBtn{position:relative;width:32px;height:32px;font-size:10px}#pauseBtn::after{content:"";position:absolute;inset:-9px}#xpBar{height:9px;border-width:1.5px}#lvTxt{font-size:9px;top:-3px}.bb{height:11px}#bossName{font-size:10px}
+#evBar{top:56px}body.boss #evBar{top:80px}#combo b{font-size:20px}#gradeN{font-size:9px!important}#comboMul{font-size:9px}#loadout .lo{width:19px;height:19px}#shine,body.boss #shine{top:112px;font-size:9px;padding:1px 7px}
+#wheel.big,body.boss #wheel.big{top:72px;left:21%}#wheel.big .wh{width:140px;height:140px}.wh{width:60px;height:60px}#wheel{top:60px}body.boss #wheel{top:84px}.wh-p{width:16px;height:16px;margin-left:-8px;top:-7px;border-width:2px}#wheel.big .wh-p{width:22px;height:22px;margin-left:-11px;top:-10px}
+#wheelL,#wheelL.big,body.boss #wheelL,body.boss #wheelL.big{bottom:42px}#wheelL{padding:3px 11px 4px 5px;gap:6px;border-width:2px;box-shadow:0 0 0 2.5px var(--wc,#fff),0 3px 0 2.5px var(--ink)}#wheelL img,#wheelL.big img{width:28px;height:28px}#wheelL b,#wheelL.big b{font-size:13.5px}#wheelL small,#wheelL.big small{font-size:11.5px}#wheelL em{font-size:10px;border-width:1.5px;padding:0 5px}
+#pot{display:flex;align-items:baseline;gap:5px;padding:1px 8px;border-width:2px;border-radius:10px;box-shadow:0 2px 0 var(--ink)}#pot small{font-size:8px;letter-spacing:0}#pot b{font-size:13px}#lamps{padding:1px 7px;gap:4px;font-size:10px;border-width:1.5px}#lamps i{width:10px;height:10px}#lamps b{font-size:10px}
+.b-t{font-size:19px!important}.b-s{font-size:11px}.cheer{width:92px}
+}
+@media (max-width:520px),(max-height:500px){#lvTxt{line-height:8px;top:-.5px}}
 </style>
 <meta name="description" content="크롬 구슬로 구미 군단을 터뜨리는 3D 핀볼 액션! 맵 이벤트, 멀티볼, 잭팟, 젤리 로봇청소기까지! 설치 없이 바로 플레이.">
 <meta property="og:type" content="website"><meta property="og:title" content="GUMBALL RIOT 3D · 말랑 구슬 대폭주">
@@ -4909,14 +4938,14 @@ var FLAGS={"codes": ["ad", "ae", "af", "ag", "ai", "al", "am", "ao", "aq", "ar",
 var CFG = {
   domeR: 1100,            // arena radius (world units)
   viewMin: 780,           // world units visible along the short screen side
-  viewPortrait: 560,      // world units across the width on portrait phones
+  viewPortrait: 610,      // world units across the width on portrait phones
   dprCap: 1.5, dprCapMobile: 1.25,
   // 3D look: camera angle (degrees above the floor), field of view, framing, light
   shareURL: 'https://ns-ddc.github.io/gumball-riot-3d/',
   riot: {
     bomb: { chance: 0.11, swarm: 0.05, from: 8, fuse: 0.09, window: 0.7, rad: 118, dmg: 26, dmgPerLv: 5, bigAt: 5 },
     multi: { lamps: 3, n: 4, max: 8, time: 9, spd: 760, r: 17, dmg: 22, dmgPerLv: 5 },
-    giant: { time: [5, 6, 7, 9], scale: 3.2, dmg: 60, dmgPerLv: 14 },
+    giant: { time: [5, 6, 7, 9], scale: 2.7, dmg: 60, dmgPerLv: 14 },
     pot: { start: 500, first: [28, 35], every: [75, 115], perCoin: 45, blast: 360, dmg: 60, dmgPerLv: 12 }
   },
   physics: { balls: 140, ballsMobile: 45, pushers: 44, scatter: 0.22, gravity: 900, bounce: 0.62 },   // loose gumballs (cosmetic)
@@ -4927,7 +4956,7 @@ var CFG = {
   spawnDist: 720, maxTexts: 14, espdPerMin: 0.07,
   spawn: { base: 2.1, perMin: 1.0, gobMul: 0.5, cluster: [1, 3], cap: 270, bossMul: 0.35, rushMul: 2.1 },
   ehp: { lin: 0.28, quad: 0.08 },     // enemy hp × (1 + lin·m + quad·m²), m = minutes
-  edmgPerMin: 0.24,
+  edmgPerMin: 0.22,
   capsule: { every: [13, 17], first: 15, hatch: 6.5, flip: 0.33, offer: 0.28, weights: [60, 28, 10, 2], shinePer: 1, pity: 3 },
   xpNeed: function (n) { return CFG.xp[0] + CFG.xp[1] * n + Math.floor(CFG.xp[2] * n * n); },
   xp: [8, 10, 1.5],        // level n needs a + b·n + c·n²
@@ -5366,7 +5395,7 @@ function newRun(opts) {
     pendingLv: 0, jackpot: 0, shopPending: 0, tilt: null, rush: false, domeSpin: 0, domeAng: 0,
     hitstop: 0, viewR: 620, gridLen: 0, dashCount: 0, lastHurtT: -9, bigHits: 0
   };
-  riotInit(); augInit(); mevInit(); wheelInit(); rollBumpers();
+  riotInit(); augInit(); mevInit(); wheelInit(); bmoveInit(); rollBumpers();
   addWeapon(ch.start, 1);
   if (ch.foil) G.passives.foil = ch.foil;
   recalc();
@@ -5821,7 +5850,7 @@ function startHolo() {
   if (!G.ev.holoTip) { G.ev.holoTip = 1; }
 }
 function hurtPlayer(dmg, src, by) {
-  var p = G.p; if (p.iframes > 0 || p.dashT > 0 || G.giantT > 0 || G.rl && G.rl.big || airborne() || G.won || G.over) return;
+  var p = G.p; if (p.iframes > 0 || p.dashT > 0 || G.giantT > 0 || airborne() || G.won || G.over) return;
   var d = Math.max(1, dmg - P.armor); p.hp -= d; p.iframes = CFG.player.iframes; G.lastHurtT = G.t; G.lastBy = by || src && src.type || G.lastBy; hitstop(0.05);
   text(p.x, p.y - 26, '-' + Math.round(d), '#FF5C8A', 16);
   dropGrade('hit'); augHurt(); HOOK.buzz(40); shakeAdd(0.45); HOOK.flash('#FF3C78', 0.25); AU.S.hurt();
@@ -6001,7 +6030,8 @@ function updBumpers(dt) {
       var dx = e.x - b.x, dy = e.y - b.y, l = Math.hypot(dx, dy) || 1, push = b.r + e.r - l;
       if (push > 0) {
         e.x += dx / l * (push + 24); e.y += dy / l * (push + 24);
-        if ((e.bumpT || 0) < G.t) {
+        if (b.to && b.w <= 0 && !ENEMIES[e.type].elite) { e.armored = false; e.bumpT = G.t + 0.4; b.hit = 0.12; dealDmg(e, bombDmg() * BMOVE.dmg, 'bumper', true); } // rolled over
+        else if ((e.bumpT || 0) < G.t) {
           e.bumpT = G.t + 0.4; b.hit = 0.18; AU.S.bumper(b.x);
           if (e.type === 'beetle' && e.st === 2) { e.st = 0; e.stT = 2.4; e.stun = 1.2; e.vx = e.vy = 0; text(e.x, e.y - e.r - 8, 'STUN!', '#FFE38A', 15); }
           dealDmg(e, BUMPER.dmg + BUMPER.dmgPerLv * p.lv, 'bumper', true);
@@ -6141,6 +6171,7 @@ function step(dt, ix, iy) {
   updEnemies(dt);
   gridBuild();
   separate();
+  bumperMove(dt);
   updBumpers(dt);
   riotStep(dt);
   augStep(dt);
@@ -6162,7 +6193,7 @@ function step(dt, ix, iy) {
  * Plain rules, no DOM; numbers live in CFG.riot. Random rolls use the seeded R().
  */
 function riotInit() {
-  G.balls = []; G.lamps = 0; G.ballT = 0; G.giantT = 0; G.giantK = 0; G.bombs = []; G.chain = 0; G.chainT = 0; G.dk = 0; G.slow = 0;
+  G.balls = []; G.lamps = 0; G.ballT = 0; G.giantT = 0; G.giantK = 0; G.bombs = []; G.chain = 0; G.chainT = 0; G.dk = 0;
   G.pot = CFG.riot.pot.start; G.potT = rr(CFG.riot.pot.first[0], CFG.riot.pot.first[1]); G.potHot = false;
   G.st = { chain: 0, sweep: 0, multi: 0, jack: 0, giant: 0, mimic: 0, ev: 0 };
 }
@@ -6204,7 +6235,7 @@ function lampsNeeded() { return Math.max(1, Math.min(augSet('tong') || !G.st.mul
 function bumperHit(b) { lightBumper(b); if (G.potHot) { jackpotNow(b.x, b.y); if (aug('jbump')) startMulti('잭팟 범퍼!'); } }
 function jackpotNow(x, y) {
   var C = CFG.riot.pot, win = potCoins(), i; G.potHot = false; G.potT = rr(C.every[0], C.every[1]); G.st.jack++; G.p.coins += win; G.jackpot++; G.lastPot = G.pot; G.pot = C.start;
-  HOOK.banner('잭팟!', '코인 +' + win + ' · 보너스 돌림판!', 'gold'); HOOK.cheer('jackpot'); if (augSet('ban') && G.holoT <= 0) startHolo(); HOOK.flash('#FFF0A8', 0.6); HOOK.punch(0.16); hitstop(0.12); G.slow = 0.5; shakeAdd(0.7); AU.S.smash(3); AU.S.win(); HOOK.buzz([30, 40, 30, 40, 80]);
+  HOOK.banner('잭팟!', '코인 +' + win + ' · 보너스 돌림판!', 'gold'); HOOK.cheer('jackpot'); if (augSet('ban') && G.holoT <= 0) startHolo(); HOOK.flash('#FFF0A8', 0.6); HOOK.punch(0.1); hitstop(0.03); shakeAdd(0.7); AU.S.smash(3); AU.S.win(); HOOK.buzz([30, 40, 30, 40, 80]);
   G.fx.push({ k: 'rays', x: x, y: y, col: '#FFE38A', life: 1.4, max: 1.4 }); for (i = 0; i < 3; i++) ring(x, y, 10, 260 + i * 200, i % 2 ? '#FFFFFF' : '#FFD86A', 0.5 + i * 0.12); burst(x, y, 50, '#FFD86A', 620, 7); sparkle(x, y, 40, '#FFF4B8'); HOOK.debris(x, y, 60, '#FFD23A', 720);
   var n = query(x, y, C.blast), L = QB.slice(0, n); for (i = 0; i < L.length; i++) if (!L[i].dead) dealDmg(L[i], C.dmg + C.dmgPerLv * G.p.lv, 'bomb', true);
 }
@@ -6213,11 +6244,11 @@ function riotStep(dt) {
   var C = CFG.riot, p = G.p, i, j, k, n, L, e;
   // chained bombs go off one after another
   for (i = G.bombs.length - 1; i >= 0; i--) { var b = G.bombs[i]; b.t -= dt; if (b.t <= 0) { G.bombs[i] = G.bombs[G.bombs.length - 1]; G.bombs.pop(); boomAt(b.x, b.y, b); } }
-  if (G.chainT > 0) { G.chainT -= dt; if (G.chainT <= 0) { if (G.chain >= C.bomb.bigAt) { var cc = Math.min(50, G.chain * 2); p.coins += cc; text(p.x, p.y - 60, '연쇄 ×' + G.chain + ' · 코인 +' + cc, '#FFE38A', 19); HOOK.punch(0.07); G.slow = 0.2; sparkle(p.x, p.y, 20, '#FFE38A'); } G.chain = 0; } }
+  if (G.chainT > 0) { G.chainT -= dt; if (G.chainT <= 0) { if (G.chain >= C.bomb.bigAt) { var cc = Math.min(50, G.chain * 2); p.coins += cc; text(p.x, p.y - 60, '연쇄 ×' + G.chain + ' · 코인 +' + cc, '#FFE38A', 19); HOOK.punch(0.07); sparkle(p.x, p.y, 20, '#FFE38A'); } G.chain = 0; } }
   // dash sweeps: many kills in one dash recharge it at once
   if (p.dashT <= 0 && G.dk > 0) {
     if (G.dk > G.st.sweep) G.st.sweep = G.dk;
-    for (i = 0; i < SWEEPS.length; i++) if (G.dk >= SWEEPS[i][0]) { p.dashCd = 0; p.coins += Math.floor(G.dk / 5); text(p.x, p.y - 56, SWEEPS[i][1] + ' ×' + G.dk + ' · 코인 +' + Math.floor(G.dk / 5), '#FFFFFF', SWEEPS[i][2], true); AU.S.grade(4 - i); HOOK.punch(0.09 - i * 0.018); if (i < 3) { HOOK.cheer('sweep'); G.slow = 0.28 - i * 0.06; ring(p.x, p.y, 20, 300 - i * 50, '#FFE6FF', 0.4); } break; }
+    for (i = 0; i < SWEEPS.length; i++) if (G.dk >= SWEEPS[i][0]) { p.dashCd = 0; p.coins += Math.floor(G.dk / 5); text(p.x, p.y - 56, SWEEPS[i][1] + ' ×' + G.dk + ' · 코인 +' + Math.floor(G.dk / 5), '#FFFFFF', SWEEPS[i][2], true); AU.S.grade(4 - i); HOOK.punch(0.09 - i * 0.018); if (i < 3) { HOOK.cheer('sweep'); ring(p.x, p.y, 20, 300 - i * 50, '#FFE6FF', 0.4); } break; }
     G.dk = 0;
   }
   // the pot: fills with every pop, turns HOT after a while, pays on the next dash / bumper / ball hit
@@ -6328,7 +6359,7 @@ function mevStart(id) {
 function mevEnd(ok, msg) {
   var m = G.mev; if (!m) return; G.mev = null; mevClean(m); var p = G.p;
   G.evT = G.boss ? EVCFG.bossEvery : rr(EVCFG.every[0], EVCFG.every[1]);
-  if (ok) { G.st.ev++; tiltAdd('pal'); G.evSeen[m.id] = 1; G.evFx = 1; if (m.show) { G.st.dbl++; p.dashCd = 0; coins(SHOWCFG.coins); } if (m.show || m.id === 'steer') HOOK.banner(m.show ? '더블! ' + (msg || '성공!') : msg, m.show ? m.show[2] + ' 성공 · 코인 +' + SHOWCFG.coins : '', 'holo'); else text(p.x, p.y - 78, msg || '성공!', '#B8FF6F', 26, true); AU.S.evWin(); HOOK.punch(0.1); HOOK.flash('#FFF4C0', 0.2); ring(p.x, p.y, 20, 360, '#FFE38A', 0.5); sparkle(p.x, p.y, 26, '#FFF4B8'); G.slow = Math.max(G.slow, 0.2); HOOK.buzz([20, 30, 40]); HOOK.cheer('event'); }
+  if (ok) { G.st.ev++; tiltAdd('pal'); G.evSeen[m.id] = 1; G.evFx = 1; if (m.show) { G.st.dbl++; p.dashCd = 0; coins(SHOWCFG.coins); } if (m.show || m.id === 'steer') HOOK.banner(m.show ? '더블! ' + (msg || '성공!') : msg, m.show ? m.show[2] + ' 성공 · 코인 +' + SHOWCFG.coins : '', 'holo'); else text(p.x, p.y - 78, msg || '성공!', '#B8FF6F', 26, true); AU.S.evWin(); HOOK.punch(0.1); HOOK.flash('#FFF4C0', 0.2); ring(p.x, p.y, 20, 360, '#FFE38A', 0.5); sparkle(p.x, p.y, 26, '#FFF4B8'); HOOK.buzz([20, 30, 40]); HOOK.cheer('event'); }
   else { text(p.x, p.y - 60, msg || '아깝다!', '#FFD0E4', 20); AU.S.evFail(); }
   HOOK.event('end', m.id);
 }
@@ -6893,13 +6924,59 @@ function moreKill(e, src) {
 function moreGrade() { var C = PALCFG.gift, p = G.p; if (!aug('gift') || G.ac.gift > 0 || G.gifts >= C.max) return; G.ac.gift = C.cd; G.gifts++; var s = evSpot(170, 120); spawnCapsule(s.x, s.y, false); text(p.x, p.y - 90, '선물이에요!', '#FFE38A', 18, true); }
 
 /* PROTOTYPE - NOT FOR PRODUCTION
+ * GUMBALL RIOT 3D — the pinball table rearranges itself. After every multiball (or after a while without one) the bumpers
+ * roll to a new layout that always has some of them near the marble. The new places glow first, and a rolling bumper
+ * knocks over every gummy in its way. The "범퍼 배달" card calls one over every few seconds.
+ * Rules only, seeded; loaded after pals.js.
+ */
+var BMOVE = { first: 34, every: 40, after: 1.2, warn: 1.5, roll: 1.15, near: [165, 400], want: 2, gap: 210, safe: 135, dmg: 2.6, call: { cd: 8, warn: 0.6, roll: 0.75, d: 190 } };
+function bmoveInit() { G.bmT = BMOVE.first; G.ballWas = false; G.bmN = 0; G.bmM = 0; G.ac.deliv = 3; }
+function bumperBusy(b) { return !!b.to || b.temp !== undefined; }
+/* not while the table is part of something else */
+function tableBusy() { var m = G.mev && G.mev.id; return G.ballT > 0 || G.domeSpin || G.ride || G.freeze || G.giantT > 0 || m === 'soccer' || m === 'rubber' || m === 'rocket' || m === 'steer' || m === 'bowl' || G.boss && G.boss.type === 'crank'; }
+function spotScore(x, y, used) {
+  var p = G.p, d = Math.hypot(x - p.x, y - p.y), s = 0, i; if (Math.hypot(x, y) > CFG.domeR - 130) s -= 900; if (d < BMOVE.safe) s -= 700;
+  for (i = 0; i < used.length; i++) s -= Math.max(0, BMOVE.gap - Math.hypot(x - used[i].x, y - used[i].y)) * 3; if (G.boss) s -= Math.max(0, 210 - Math.hypot(x - G.boss.x, y - G.boss.y)) * 2; return s;
+}
+function tableShuffle() {
+  var B = G.bumpers.filter(function (b) { return !bumperBusy(b); }), p = G.p, n = B.length, used = [], i, k, best, bs; if (!n) return false;
+  // a ready-made layout, turned the way that brings the most bumpers close to the marble; the first two are placed beside it if needed
+  var L = BUMPER.layouts.filter(function (q) { return q.pts && q !== G.layout; }), lay = pick(L), all = null, as = -1e9;
+  for (k = 0; k < 10; k++) { var rot = R() * TAU, P0 = lay.pts.map(function (q) { var a = q[1] * Math.PI / 180 + rot; return { x: Math.cos(a) * q[0], y: Math.sin(a) * q[0] }; }), s = 0; P0.forEach(function (q) { var d = Math.hypot(q.x - p.x, q.y - p.y); if (d >= BMOVE.near[0] && d <= BMOVE.near[1]) s += 300; s += spotScore(q.x, q.y, []) * 0.5; }); if (s > as) { as = s; all = P0; } }
+  G.layout = lay; var near = 0; for (i = 0; i < all.length && used.length < n; i++) if (spotScore(all[i].x, all[i].y, used) > -200) { used.push(all[i]); var dn = Math.hypot(all[i].x - p.x, all[i].y - p.y); if (dn <= BMOVE.near[1]) near++; }
+  for (k = 0; near < BMOVE.want && k < BMOVE.want; k++, near++) { best = null; bs = -1e9; for (i = 0; i < 12; i++) { var a1 = R() * TAU, d1 = rr(BMOVE.near[0] + 30, BMOVE.near[1] - 60), x1 = p.x + Math.cos(a1) * d1, y1 = p.y + Math.sin(a1) * d1, s1 = spotScore(x1, y1, used); if (s1 > bs) { bs = s1; best = { x: x1, y: y1 }; } } if (used.length >= n) used.pop(); used.unshift(best); }
+  while (used.length < n) { best = null; bs = -1e9; for (i = 0; i < 12; i++) { var a2 = R() * TAU, d2 = rr(250, 850), q2 = { x: Math.cos(a2) * d2, y: Math.sin(a2) * d2 }, s2 = spotScore(q2.x, q2.y, used); if (s2 > bs) { bs = s2; best = q2; } } used.push(best); }
+  // everyone takes the closest free place, so the paths stay short and easy to follow
+  B.forEach(function (b) { var j, bj = 0, bd = 1e9; for (j = 0; j < used.length; j++) { var d = Math.hypot(used[j].x - b.x, used[j].y - b.y); if (d < bd) { bd = d; bj = j; } } bumperSend(b, used.splice(bj, 1)[0], BMOVE.warn, BMOVE.roll); });
+  G.bmN++; HOOK.small('판이 바뀌어요!', '빛나는 자리로 범퍼가 굴러가요', 'event'); AU.S.world(0); return true;
+}
+function bumperSend(b, to, warn, roll) { b.to = to; b.fx = b.x; b.fy = b.y; b.w = b.w0 = warn; b.mt = 0; b.mr = roll; b.spin = 0; }
+function bumperMove(dt) {
+  var p = G.p, i, b, k, e;
+  if (G.ballWas && G.ballT <= 0) G.bmT = Math.min(G.bmT, BMOVE.after); G.ballWas = G.ballT > 0; // the round is over: new table
+  if (!G.calm && (G.bmT -= dt) <= 0) { if (tableBusy()) G.bmT = 1; else { tableShuffle(); G.bmT = BMOVE.every; } }
+  if (aug('deliv') && G.ac.deliv <= 0 && !tableBusy() && G.bumpers.length) { // the card: the farthest one comes to where you are heading
+    var far = null, fd = 260; G.bumpers.forEach(function (q) { if (bumperBusy(q)) return; var d = Math.hypot(q.x - p.x, q.y - p.y); if (d > fd) { fd = d; far = q; } });
+    if (far) { var a = Math.atan2(p.fy, p.fx) + rr(-0.45, 0.45), C = BMOVE.call, tx = p.x + Math.cos(a) * C.d, ty = p.y + Math.sin(a) * C.d, L = Math.hypot(tx, ty), lim = CFG.domeR - 120; if (L > lim) { tx = p.x - Math.cos(a) * C.d; ty = p.y - Math.sin(a) * C.d; } G.ac.deliv = C.cd; bumperSend(far, { x: tx, y: ty }, C.warn, C.roll); text(p.x, p.y - 56, '배달이요!', '#7FE8FF', 18); AU.S.chirp(p.x); } else G.ac.deliv = 1;
+  }
+  for (i = 0; i < G.bumpers.length; i++) {
+    b = G.bumpers[i]; if (!b.to) continue;
+    if (G.domeSpin) { b.to = null; continue; }
+    if (b.w > 0) { b.w -= dt; if (b.w <= 0) { AU.S.boing(1, b.x); burst(b.x, b.y, 8, '#FFFFFF', 240, 4); } continue; }
+    b.mt += dt; k = Math.min(1, b.mt / b.mr); e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; b.x = b.fx + (b.to.x - b.fx) * e; b.y = b.fy + (b.to.y - b.fy) * e; b.d = Math.hypot(b.x, b.y); b.a = Math.atan2(b.y, b.x); b.spin += dt * 14;
+    if (k >= 1) { b.to = null; G.bmM++; b.hit = 0.3; ring(b.x, b.y, b.r, b.r + 80, '#B8FF6F', 0.35); burst(b.x, b.y, 12, '#FF8FE0', 300, 4); AU.S.bumper(b.x); shakeAdd(0.12); }
+  }
+}
+AUGS.deliv = { t: 'tong', ko: '범퍼 배달', d: '먼 범퍼가 내 앞으로 굴러와요', icon: 'a:deliv' };
+
+/* PROTOTYPE - NOT FOR PRODUCTION
  * GUMBALL RIOT 3D — the candy wheel: every reward is decided by a spinning lollipop, nothing to press.
  * Rules only (no DOM). Slices are always the same size, so what is on the wheel IS the odds; play changes what is on it.
- * Small wheel (level-ups): spins beside the action. Big wheel (special cards, jackpots, coin bonus): slow motion, no damage.
+ * Small wheel: level-ups. Big wheel: special cards, jackpots, coin bonus. The game never slows down or stops for either.
  */
 var WHEEL = {
   spin: 0.95, hold: 0.3, quick: 0.5, rush: 0.25,        // seconds; quick when 2 wait, rush when 4 wait
-  bigSpin: 0.6, bigHold: 0.34, slow: 0.35, safe: 0.35,   // game seconds in slow motion (about 1.7 s + 1 s on the clock)
+  bigSpin: 1.25, bigHold: 0.5,
   slices: 4, bigSlices: 6, lowHp: 0.35, bossWait: 3,
   tilt: { tong: 12, pung: 8, ban: 40, pal: 1 }          // what counts as "played a lot" for each family
 };
@@ -6957,12 +7034,18 @@ function wheelPrize(min, coin) {
 /* ---------- the queue ---------- */
 function wheelPush(k) { G.rq.push({ k: k }); }
 function wheelBig(k) { return k !== 'n'; }
-function wheelWait(k) { return wheelBig(k) && (G.mev || G.hop || G.freeze || G.ride || G.boss && G.boss.t < WHEEL.bossWait); }
+function wheelWait(k) { return wheelBig(k) && (G.freeze || G.ride || G.mev && G.mev.id === 'still' || G.boss && G.boss.t < WHEEL.bossWait); }
 function wheelStart(q) {
   var items, n = G.rq.length, big = wheelBig(q.k), fast = SET.fastReveal;
   if (q.k === 'n') items = wheelLevel(); else if (q.k === 'a') items = wheelSpecial(); else items = wheelPrize(2, q.k === 'c');
   var sp = big ? WHEEL.bigSpin * (fast ? 0.5 : 1) : n >= 3 || fast ? WHEEL.rush : n >= 1 ? WHEEL.quick : WHEEL.spin;
   G.rl = { k: q.k, big: big, items: items, win: Math.floor(R() * items.length), t: 0, spin: sp, hold: big ? WHEEL.bigHold : n ? WHEEL.hold * 2 : WHEEL.hold, done: false, id: ++G.rcount };
+}
+/* a good wheel clears some room around the marble */
+function wheelPush2() {
+  var p = G.p, n = query(p.x, p.y, 190), L = QB.slice(0, n), i, e, dx, dy, l; p.iframes = Math.max(p.iframes, 0.5); ring(p.x, p.y, 20, 200, '#FFFFFF', 0.3);
+  for (i = 0; i < L.length; i++) { e = L[i]; if (e.dead || e.held || ENEMIES[e.type].boss) continue; dx = e.x - p.x; dy = e.y - p.y; l = Math.hypot(dx, dy) || 1; e.x += dx / l * 70; e.y += dy / l * 70; clampIn(e, false); }
+  for (i = G.ebul.length - 1; i >= 0; i--) if (Math.hypot(G.ebul[i].x - p.x, G.ebul[i].y - p.y) < 150) { G.ebul[i] = G.ebul[G.ebul.length - 1]; G.ebul.pop(); }
 }
 /* runs inside step(); everything that matters happens here, the screen only shows it */
 function wheelStep(dt) {
@@ -6980,9 +7063,10 @@ function wheelStep(dt) {
   if (!w.done && w.t >= w.spin) {
     w.done = true; var o = w.items[w.win]; if (offerFull(o)) { w.full = offerLabel(o).name; o = w.items[w.win] = { t: 'power', rar: o.rar || 0 }; } var before = o.t === 'w' && weaponOf(o.id) ? weaponOf(o.id).lv : o.t === 'p' ? G.passives[o.id] || 0 : 0; w.label = offerLabel(o); w.before = before;
     if (o.t === 'a') { var fam = AUGS[o.id].t; w.why = fam === G.rplay ? WHYTXT[fam] : ''; G.rmiss = G.rlead && fam !== G.rlead && augCount(G.rlead) < 3 ? G.rmiss + 1 : 0; G.tp = { tong: 0, pung: 0, ban: 0, pal: 0 }; }
+    if (w.big) wheelPush2();
     applyOffer(o); burst(G.p.x, G.p.y, w.big ? 30 : 12, RARITY[o.rar || 0].c, 320, 5); G.rlog.unshift({ o: o, l: w.label, w: w }); if (G.rlog.length > 6) G.rlog.pop();
   }
-  if (w.done && w.t >= w.spin + w.hold) { if (w.big) G.p.iframes = Math.max(G.p.iframes, WHEEL.safe); G.rl = null; }
+  if (w.done && w.t >= w.spin + w.hold) G.rl = null;
 }
 
 /* PROTOTYPE - NOT FOR PRODUCTION
@@ -7025,6 +7109,7 @@ function augIcon(g, id, s) {
     case 'jump': bomb(-0.4, 0.5, 0.34); arrow(-0.1, 0.1, -0.85, 1.15, '#B8FF6F'); break;
     case 'photo': poly([[-0.85, -0.4], [-0.4, -0.4], [-0.25, -0.68], [0.25, -0.68], [0.4, -0.4], [0.85, -0.4], [0.85, 0.6], [-0.85, 0.6]], '#FF8FE0'); ball(0, 0.1, 0.36, '#7FE8FF'); break;
     case 'gift': poly([[-0.72, -0.2], [0.72, -0.2], [0.72, 0.75], [-0.72, 0.75]], '#FF6FA8'); poly([[-0.16, -0.2], [0.16, -0.2], [0.16, 0.75], [-0.16, 0.75]], '#FFE36A'); ball(-0.28, -0.46, 0.25, '#FFE36A'); ball(0.28, -0.46, 0.25, '#FFE36A'); break;
+    case 'deliv': bumper(0.22, 0.42, 0.85); arrow(-0.95, -0.1, 0.35, 1.0, '#B8FF6F'); break;
     case 'jbump': bumper(0, 0.42, 1); ball(0, -0.3, 0.48, '#FFC93F'); g.fillStyle = '#1A0E30'; g.font = '900 ' + Math.round(u * 0.7) + 'px "Arial Black",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('¢', 0, -u * 0.27); break;
     default: return false;
   }
@@ -7392,7 +7477,11 @@ function gameScene(dt) {
   for (i = 0; i < (LOWQ ? 0 : G.splats.length); i++) { var sp = G.splats[i], sa = sp.life / sp.max; U.add(FX.SPLAT, 0, sp.x, 1.2, sp.y, sp.r * 1.25, sp.r * 1.1, sp.a, pxCol(sp.col), 0.5 * sa, sp.a * 3); }
   for (i = 0; i < G.puddles.length; i++) { var pd = G.puddles[i]; U.add(FX.PUDDLE, 0, pd.x, 1.6, pd.y, pd.r, pd.r, 0, C3['#5FFFA8'], Math.min(1, pd.life / 0.4) * (i >= G.puddles.length - 3 ? 0.4 : 0.18), i * 1.7); }
   // bumpers
-  for (i = 0; i < G.bumpers.length; i++) { var bm = G.bumpers[i], bh = bm.hit > 0 ? bm.hit : 0, w = 1 + bh * 0.9; U.add(FX.GLOW, 1, bm.x, 1.4, bm.y, bm.r * 2.5, bm.r * 2.5, 0, C3['#FF7FD0'], 0.45 + bh * 2); U.add(FX.SOFT, 0, bm.x, 1, bm.y, bm.r * 1.45, bm.r * 1.45, 0, C3['#2A0A5A'], 0.55); B.bumper.put(bm.x, 0, bm.y, bm.r * w, bm.r * 0.82 * (1 - bh * 1.1 + 0.02 * Math.sin(t * 4 + i)), bm.r * w, t * 0.4 + i, null, Math.min(0.6, bh * 2.2)); }
+  for (i = 0; i < G.bumpers.length; i++) { var bm = G.bumpers[i], bh = bm.hit > 0 ? bm.hit : 0, w = 1 + bh * 0.9, bz = bm.to ? (bm.w > 0 ? Math.abs(Math.sin(t * 22)) * 4 : 8 + Math.abs(Math.sin(bm.mt * 13)) * 16) : 0; U.add(FX.GLOW, 1, bm.x, 1.4, bm.y, bm.r * 2.5, bm.r * 2.5, 0, C3['#FF7FD0'], 0.45 + bh * 2); U.add(FX.SOFT, 0, bm.x, 1, bm.y, bm.r * 1.45, bm.r * 1.45, 0, C3['#2A0A5A'], 0.55); B.bumper.put(bm.x, bz, bm.y, bm.r * w, bm.r * 0.82 * (1 - bh * 1.1 + 0.02 * Math.sin(t * 4 + i)), bm.r * w, t * 0.4 + i + (bm.spin || 0), null, Math.min(0.6, bh * 2.2)); }
+  for (i = 0; i < G.bumpers.length; i++) if (G.bumpers[i].to) { // where it is going, before it goes
+    bm = G.bumpers[i]; var bq = bm.to, wk = bm.w > 0 ? 1 - bm.w / bm.w0 : 1, bl = Math.hypot(bq.x - bm.x, bq.y - bm.y) || 1; U.add(FX.SOFT, 1, bq.x, 1.5, bq.y, bm.r * 1.3, bm.r * 1.3, 0, C3['#7FE8FF'], 0.4); U.add(FX.PROG, 0, bq.x, 2.3, bq.y, bm.r * 1.25, bm.r * 1.25, 0, WHITE, 0.95, wk, 0.14); U.add(FX.ARC, 0, bq.x, 2.2, bq.y, bm.r * (2 - wk * 0.7), bm.r * (2 - wk * 0.7), t * 5, C3['#7FE8FF'], 0.9, 1.1);
+    for (k = 1; k < 8; k++) { var bf = (k / 8 + (t * 0.7) % (1 / 8)); if (bf * bl > bm.r && bf * bl < bl - bm.r) U.add(FX.SPARK, 1, bm.x + (bq.x - bm.x) * bf, 2.4, bm.y + (bq.y - bm.y) * bf, 15, 15, 0, WHITE, 0.8); }
+  }
   for (i = 0; i < G.bumpers.length; i++) if (G.bumpers[i].lit) { bm = G.bumpers[i]; U.add(FX.RING, 0, bm.x, 2.4, bm.y, bm.r * 1.42, bm.r * 1.42, 0, C3['#B8FF6F'], 1, 0.1); O.add(FX.GLOW, 3, bm.x, bm.r * 0.9, bm.y, bm.r * 1.5, bm.r * 1.5, 0, C3['#B8FF6F'], 0.6 + 0.2 * Math.sin(t * 8)); }
   // pick-ups
   for (i = 0; i < G.gems.length; i++) {
@@ -7529,7 +7618,7 @@ function overlay(dt) {
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   for (i = 0; i < G.texts.length; i++) {
     var tx = G.texts[i], ta = tx.life / tx.max, pop = ta > 0.85 ? 1 + (ta - 0.85) * 3 : 1; q = scr(tx.x, tx.y, 34); if (q.x < -60 || q.x > VIEW.w + 60 || q.y < -30 || q.y > VIEW.h + 30) continue;
-    g.globalAlpha = Math.min(1, ta * 2); g.font = '900 ' + Math.max(9, Math.round(tx.size * pop * q.k)) + 'px "Arial Black", "Malgun Gothic", sans-serif'; g.lineWidth = 4; g.strokeStyle = 'rgba(26,14,48,0.9)'; g.strokeText(tx.s, q.x, q.y); g.fillStyle = tx.rb ? 'hsl(' + ((t * 400 + i * 40) % 360) + ',100%,72%)' : tx.col; g.fillText(tx.s, q.x, q.y);
+    g.globalAlpha = Math.min(1, ta * 2); g.font = '900 ' + Math.max(9, Math.round(tx.size * pop * q.k * (VIEW.w < 520 || VIEW.h < 500 ? 0.82 : 1))) + 'px "Arial Black", "Malgun Gothic", sans-serif'; g.lineWidth = 4; g.strokeStyle = 'rgba(26,14,48,0.9)'; g.strokeText(tx.s, q.x, q.y); g.fillStyle = tx.rb ? 'hsl(' + ((t * 400 + i * 40) % 360) + ',100%,72%)' : tx.col; g.fillText(tx.s, q.x, q.y);
   }
   g.globalAlpha = 1;
   if (G.holoT > 0 && !SET.flash) { var hb = 9 + 5 * Math.sin(t * 8), gr = g.createLinearGradient(0, 0, VIEW.w, VIEW.h); for (i = 0; i <= 6; i++) gr.addColorStop(i / 6, 'hsla(' + ((t * 240 + i * 60) % 360) + ',100%,66%,0.8)'); g.strokeStyle = gr; g.lineWidth = hb; g.strokeRect(hb / 2, hb / 2, VIEW.w - hb, VIEW.h - hb); }
@@ -7560,12 +7649,12 @@ function pointers() {
   for (i = 0; i < G.caps.length; i++) list.push({ x: G.caps[i].x, y: G.caps[i].y, col: G.caps[i].golden ? '#FFD86A' : RARITY[G.caps[i].faces[G.caps[i].fi].rar].c });
   for (i = 0; i < G.enemies.length; i++) { var e = G.enemies[i]; if (!e.dead && (ENEMIES[e.type].elite || ENEMIES[e.type].boss)) list.push({ x: e.x, y: e.y, col: ENEMIES[e.type].boss ? '#FF4F7B' : '#FFD86A', big: true }); }
   var me = G.mev; if (me) { var mx = me.id === 'rocket' ? me.pts[me.i] : me.id === 'train' ? me.path[0] : me.x !== undefined ? me : null; if (mx) list.unshift({ x: mx.x, y: mx.y, col: '#B8FF6F', big: true, star: true }); if (me.id === 'soccer') list.unshift({ x: me.gx, y: me.gy, col: '#FFFFFF', big: true, star: true }); }
-  var shown = 0, ml = VIEW.w < 520 ? 34 : 64, mt2 = VIEW.w < 520 ? 240 : 100, hidY = VIEW.w < 520 ? 205 : 90, mb2 = VIEW.w < 520 ? 150 : 70;
+  var shown = 0, ml = VIEW.w < 520 ? 34 : 64, mt2 = VIEW.w < 520 ? 178 : 100, hidY = VIEW.w < 520 ? 150 : 90, mb2 = VIEW.w < 520 ? 150 : 70;
   for (i = 0; i < list.length && shown < 4; i++) {
     var o = list[i], q = scr(o.x, o.y, 20), m = 30, cx = VIEW.w / 2, cy = VIEW.h / 2, sx = q.x, sy = q.y;
     if (!q.ok) { sx = cx + (o.x - VIEW.cx); sy = VIEW.h + 100; }
     if (sx > m && sx < VIEW.w - m && sy > hidY && sy < VIEW.h - m) continue;
-    var a = Math.atan2(sy - cy, sx - cx), px = Math.max(m, Math.min(VIEW.w - m, sx)), py = Math.max(mt2, Math.min(VIEW.h - mb2, sy)), s = o.big ? 20 : 14; px = Math.max(ml, Math.min(VIEW.w - ml, sx)); shown++;
+    var a = Math.atan2(sy - cy, sx - cx), px = Math.max(m, Math.min(VIEW.w - m, sx)), py = Math.max(mt2, Math.min(VIEW.h - mb2, sy)), s = (o.big ? 20 : 14) * (VIEW.w < 520 || VIEW.h < 500 ? 0.75 : 1); px = Math.max(ml, Math.min(VIEW.w - ml, sx)); shown++;
     g.save(); g.translate(px, py); g.rotate(a); g.fillStyle = o.col; g.strokeStyle = '#1A0E30'; g.lineWidth = 3; g.beginPath(); g.moveTo(s, 0); g.lineTo(-s * 0.7, -s * 0.7); g.lineTo(-s * 0.3, 0); g.lineTo(-s * 0.7, s * 0.7); g.closePath(); g.fill(); g.stroke(); g.restore();
   }
 }
@@ -7721,9 +7810,9 @@ function paintWheel(w) {
 function wheelPlace(w) {
   var box = $('wheel'), lab = $('wheelL'), wh = WUI.cv.parentNode, W = VIEW.w, H = VIEW.h, phone = W <= 520, b = !!G.boss, my = Math.max(H * 0.36, Math.min(H * 0.6, scr(G.p.x, G.p.y, 20).y)), top, size;
   if (H < 500) { box.style.top = lab.style.top = wh.style.width = wh.style.height = ''; return; } // sideways phones: the style sheet puts it at the side
-  top = w.big ? (phone ? (b ? 138 : 106) : b ? 126 : 92) : phone ? (b ? 180 : 146) : b ? 156 : 122;
-  size = Math.round(Math.max(66, Math.min(w.big ? (phone ? 184 : 210) : phone ? 84 : 96, my - 58 - top)));
-  box.style.top = top + 'px'; wh.style.width = wh.style.height = size + 'px'; lab.style.top = Math.round(phone ? H - 186 : Math.min(H - 150, my + 96)) + 'px';
+  var ev = G.mev ? (phone ? 34 : 46) : 0; top = phone ? (b ? 98 : 76) + ev : (b ? 118 : 88) + ev; // under whatever is on the screen right now
+  size = Math.round(Math.max(66, Math.min(w.big ? (phone ? Math.min(150, W * 0.4) : 190) : phone ? 62 : 88, my - 58 - top)));
+  box.style.top = top + 'px'; wh.style.width = wh.style.height = size + 'px'; lab.style.top = Math.round(phone ? H - 142 : Math.min(H - 130, my + 96)) + 'px';
 }
 function wheelWords() { var lab = $('wheelL'); if (WUI.im) return; lab.innerHTML = '<img alt=""><span><em></em><b></b><small></small></span>'; WUI.im = lab.querySelector('img'); WUI.em = lab.querySelector('em'); WUI.b = lab.querySelector('b'); WUI.s = lab.querySelector('small'); }
 /* called every frame from draw(); real = seconds on the clock */
@@ -7738,7 +7827,7 @@ function wheelDraw(real) {
   }
   if (!w) { if (box.className) { box.className = ''; document.body.classList.remove('whl'); if (!WUI.until) lab.className = ''; } }
   else if (!modalOpen()) {
-    WUI.t = Math.min(w.spin, WUI.t + real * (w.big ? WHEEL.slow : 1)); if (Math.abs(WUI.t - w.t) > 0.08 || w.done) WUI.t += (Math.min(w.spin, w.t) - WUI.t) * (w.done ? 1 : 0.3);
+    WUI.t = Math.min(w.spin, WUI.t + real); if (Math.abs(WUI.t - w.t) > 0.08 || w.done) WUI.t += (Math.min(w.spin, w.t) - WUI.t) * (w.done ? 1 : 0.3);
     var p = Math.min(1, WUI.t / w.spin), e = 1 - Math.pow(1 - p, 3), an = WUI.end * e; if (!calm) WUI.cv.style.transform = 'rotate(' + an.toFixed(1) + 'deg)'; else WUI.cv.style.transform = 'rotate(' + WUI.end.toFixed(1) + 'deg)';
     var tk = Math.floor(an * WUI.n / 360); if (tk !== WUI.tick && !w.done) { WUI.tick = tk; if (w.k === 'a') AU.S.rlAugTick(p); else AU.S.rlTick(p); }
     if (w.done && !WUI.said) { WUI.said = true; wheelSay(w); box.classList.add('hit'); }
@@ -7914,6 +8003,10 @@ function initPhysics() {
   }
   PHY.body = body;
 }
+function physBumpers() {
+  var J = PHY.J, bi = PHY.bi, K = PHY.K; if (!J) return; PHY.bump.forEach(function (b) { bi.RemoveBody(b.GetID()); bi.DestroyBody(b.GetID()); });
+  PHY.bump = G.bumpers.map(function (o) { return PHY.body(new J.CylinderShape(20 * K, o.r * K, 0.05), o.x * K, 20 * K, o.y * K, 0, J.EMotionType_Static, 0, 0.3, 1.1); });
+}
 /* new arena: scatter loose gumballs over the floor and rebuild the bumpers */
 function physReset(key) {
   PHY.key = key; var J = PHY.J, bi = PHY.bi, K = PHY.K, i, title = key === 'title';
@@ -7937,7 +8030,8 @@ HOOK.debris = function (x, y, n, col, pow) {
 };
 function stepPhysics(dt, title) {
   if (!PHY.ready) return;
-  var key = title ? 'title' : G ? G.seed + ':' + G.bumpers.length : 'title'; if (PHY.key !== key) physReset(key);
+  var key = title ? 'title' : G ? G.seed + '' : 'title'; if (PHY.key !== key) physReset(key);
+  if (!title && G) { var bk = G.seed + ':' + G.bumpers.length + ':' + G.bmM; if (PHY.bk !== bk) { PHY.bk = bk; physBumpers(); } } // bumpers may roll to new places: only their bodies are rebuilt
   if (!title && (!RUNNING && !G.won || modalOpen() || G.hitstop > 0)) return;
   dt = Math.min(dt, 1 / 30); var bi = PHY.bi, J = PHY.J, K = PHY.K, g = CFG.physics.gravity * K, gx = 0, gy = 0, i;
   // the dome tilt is real gravity for the gumballs
@@ -8027,7 +8121,7 @@ var GUIDE = [
     gRing(g, 246, 92, 52 * p, '#B8FF6F', 7); gPic(g, 'coin', 226, 84, 30); gPic(g, 'coin', 264, 80, 30); gPic(g, 'heart', 246, 114, 34); gTag(g, 246, 24, '가기', '#D8FFB0'); } },
   { t: '캡슐', s: '그림이 계속 바뀌어요. 원하는 그림일 때 부딪혀 깨요!', who: 'rami_cheer', d: function (g, t) {
     var ic = ['heart', 'fizz', 'mega', 'storm'], cyc = t % 3.2, n = Math.floor(t * 2.4) % 4, hit = cyc > 2.3; if (hit) n = 2; var x = 60 + Math.min(1, cyc / 2.3) * 106; gMe(g, hit ? 170 : x, 118, 30); if (!hit) { gPic(g, 'capsule', 206, 112, 74); g.fillStyle = '#fff'; g.strokeStyle = '#1A0E30'; g.lineWidth = 4; g.beginPath(); g.arc(206, 44, 27, 0, TAU); g.fill(); g.stroke(); drawIcon(g, ic[n], 206, 44, 36); } else { gPop(g, 206, 108, (cyc - 2.3) * 1.6); drawIcon(g, 'mega', 206, 100 - (cyc - 2.3) * 50, 52); gTag(g, 206, 24, '획득!', '#FFE38A'); } } },
-  { t: '멀티볼', s: '대시로 범퍼에 불을 켜요. 다 켜면 구슬이 우르르!', who: 'rami_stomp', d: function (g, t) {
+  { t: '멀티볼', s: '대시로 범퍼에 불을 켜요. 멀티볼이 끝나면 범퍼가 새 자리로!', who: 'rami_stomp', d: function (g, t) {
     var c = t % 4.4, B = [[72, 62], [170, 124], [268, 62]], lit = Math.min(3, Math.floor(c / 0.8)), i; B.forEach(function (b, k) { if (k < lit) gRing(g, b[0], b[1], 38, '#B8FF6F', 7); gPic(g, 'bumper', b[0], b[1], 62); });
     if (lit < 3) { var s = (c % 0.8) / 0.8, A = lit ? B[lit - 1] : [20, 140], D = B[lit]; gMe(g, A[0] + (D[0] - A[0]) * s, A[1] + (D[1] - A[1]) * s, 28); } else { for (i = 0; i < 5; i++) { var a = i * 1.3 + c * 3; gMe(g, 170 + Math.cos(a) * 120, 90 + Math.sin(a * 1.4) * 56, 26, i); } gTag(g, 170, 20, 'MULTIBALL!', '#7FE8FF'); } } },
   { t: '폭탄 연쇄', s: '주황색으로 빛나는 적은 폭탄! 줄줄이 터져요.', who: 'kung_stomp', d: function (g, t) {
@@ -8045,7 +8139,7 @@ var GUIDE = [
   { t: '꼬마 친구들', s: '청소기가 빵빵해지면 대시! 친구마다 할 일이 있어요.', who: 'rami_point', d: function (g, t) {
     var c = t % 3.6, full = c > 1.8, hit = c > 2.7, x = 60 + Math.min(1, c / 1.8) * 130, i; for (i = 0; i < 6; i++) if (x < 78 + i * 22) { g.fillStyle = '#FFD23A'; g.strokeStyle = '#1A0E30'; g.lineWidth = 2; g.beginPath(); for (var j = 0; j < 10; j++) { var b = j * Math.PI / 5 - Math.PI / 2, q = j % 2 ? 4 : 9; g.lineTo(84 + i * 22 + Math.cos(b) * q, 112 + Math.sin(i * 2) * 12 + Math.sin(b) * q); } g.closePath(); g.fill(); g.stroke(); }
     if (!hit) { gPic(g, 'vac', x, 106, 54 * (1 + Math.min(1, c / 1.8) * 0.35) * (full ? 1 + 0.06 * Math.sin(t * 20) : 1)); if (full) { gRing(g, x, 108, 46, '#B8FF6F', 5); gMe(g, 320 - (c - 1.8) / 0.9 * 100, 106, 28); } } else { for (i = 0; i < 3; i++) gPop(g, 190 + (i - 1) * 34, 104, (c - 2.7) * 1.2, '#FFE38A'); gMe(g, 190, 106, 28); } gTag(g, 170, 22, hit ? '펑!' : full ? '지금 대시!' : '냠냠…', hit ? '#FFE38A' : '#fff'); } },
-  { t: '사탕 돌림판', s: '레벨이 오르면 저절로 돌아요. 누를 것은 없어요!', who: 'rami_hold', d: function (g, t) {
+  { t: '사탕 돌림판', s: '레벨이 오르면 저절로 돌아요. 계속 움직이면 돼요!', who: 'rami_hold', d: function (g, t) {
     var c = t % 3.2, p = Math.min(1, c / 2), e = 1 - Math.pow(1 - p, 3), N = ['fizz', 'lens', 'orbit', 'heart'], cols = ['#9FF5D6', '#7FD8FF', '#D79BFF', '#FFE38A'], an = e * (TAU * 3 - TAU / 8) - Math.PI / 2, i; g.save(); g.translate(120, 96); g.rotate(an);
     for (i = 0; i < 4; i++) { g.fillStyle = cols[i]; g.strokeStyle = '#1A0E30'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 60, i * TAU / 4, (i + 1) * TAU / 4); g.closePath(); g.fill(); g.stroke(); drawIcon(g, N[i], Math.cos((i + 0.5) * TAU / 4) * 36, Math.sin((i + 0.5) * TAU / 4) * 36, 30); } g.restore();
     g.fillStyle = '#FF6FD8'; g.strokeStyle = '#1A0E30'; g.lineWidth = 3; g.beginPath(); g.moveTo(108, 24); g.lineTo(132, 24); g.lineTo(120, 48); g.closePath(); g.fill(); g.stroke(); if (p >= 1) { drawIcon(g, N[0], 240, 92, 60 * (1 + Math.max(0, 0.25 - (c - 2)) * 1.4)); gTag(g, 240, 140, '획득!', '#FFE38A'); } } },
@@ -8216,7 +8310,7 @@ function fmtT(s) { s = Math.max(0, Math.floor(s)); return (s / 60 < 10 ? '0' : '
 /* ---------- input ---------- */
 var INPUT = { keys: {}, mx: 0, my: 0, mouseX: 0, mouseY: 0, mouseSeen: 0, touch: false, joy: null, dashQ: false, dashDir: null };
 var DASH_BTN = { x: 0, y: 0, r: 46 };
-function layoutTouch() { DASH_BTN.r = Math.max(40, Math.min(56, Math.min(VIEW.w, VIEW.h) * 0.11)); DASH_BTN.x = SET.lefty ? DASH_BTN.r + 26 : VIEW.w - DASH_BTN.r - 26; DASH_BTN.y = VIEW.h - DASH_BTN.r - 34; }
+function layoutTouch() { DASH_BTN.r = Math.max(33, Math.min(44, Math.min(VIEW.w, VIEW.h) * 0.09)); DASH_BTN.x = SET.lefty ? DASH_BTN.r + 26 : VIEW.w - DASH_BTN.r - 26; DASH_BTN.y = VIEW.h - DASH_BTN.r - 26; }
 window.addEventListener('keydown', function (e) {
   var k = e.key.toLowerCase(); INPUT.keys[k] = true;
   if (k === ' ' || k === 'shift' || k === 'k' || k === 'j') { if (!modalOpen()) { if (!e.repeat) { INPUT.dashQ = true; INPUT.held = performance.now(); } e.preventDefault(); } }
@@ -8246,7 +8340,7 @@ CV.addEventListener('pointerdown', function (e) {
   }
 });
 CV.addEventListener('pointermove', function (e) {
-  if (INPUT.joy && e.pointerId === INPUT.joy.id) { INPUT.joy.x = e.clientX; INPUT.joy.y = e.clientY; var dx = INPUT.joy.x - INPUT.joy.ox, dy = INPUT.joy.y - INPUT.joy.oy, d = Math.hypot(dx, dy), max = 64; INPUT.joy.far = Math.max(INPUT.joy.far || 0, d); if (d > max * 1.6) { INPUT.joy.ox += dx / d * (d - max * 1.6); INPUT.joy.oy += dy / d * (d - max * 1.6); } }
+  if (INPUT.joy && e.pointerId === INPUT.joy.id) { INPUT.joy.x = e.clientX; INPUT.joy.y = e.clientY; var dx = INPUT.joy.x - INPUT.joy.ox, dy = INPUT.joy.y - INPUT.joy.oy, d = Math.hypot(dx, dy), max = 52; INPUT.joy.far = Math.max(INPUT.joy.far || 0, d); if (d > max * 1.6) { INPUT.joy.ox += dx / d * (d - max * 1.6); INPUT.joy.oy += dy / d * (d - max * 1.6); } }
   var sw = INPUT.swipe; if (sw && e.pointerId === sw.id && !sw.done) { var sx = e.clientX - sw.x, sy = e.clientY - sw.y; if (sx * sx + sy * sy > 30 * 30) { sw.done = true; INPUT.dashDir = { x: sx, y: sy, force: true }; INPUT.dashQ = true; } }
   if (e.pointerType === 'mouse') { INPUT.mouseX = e.clientX; INPUT.mouseY = e.clientY; INPUT.mouseSeen = performance.now(); }
 });
@@ -8256,7 +8350,7 @@ CV.addEventListener('pointerup', endJoy); CV.addEventListener('pointercancel', e
 function readMove() {
   var k = INPUT.keys, x = 0, y = 0;
   if (k.a || k.arrowleft) x -= 1; if (k.d || k.arrowright) x += 1; if (k.w || k.arrowup) y -= 1; if (k.s || k.arrowdown) y += 1;
-  if (INPUT.joy) { var dx = INPUT.joy.x - INPUT.joy.ox, dy = INPUT.joy.y - INPUT.joy.oy, d = Math.hypot(dx, dy); if (d > 6) { var m = Math.min(1, d / 64); x = dx / d * m; y = dy / d * m; } }
+  if (INPUT.joy) { var dx = INPUT.joy.x - INPUT.joy.ox, dy = INPUT.joy.y - INPUT.joy.oy, d = Math.hypot(dx, dy); if (d > 6) { var m = Math.min(1, d / 52); x = dx / d * m; y = dy / d * m; } }
   var l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; }
   INPUT.mx = x; INPUT.my = y;
 }
@@ -8264,9 +8358,9 @@ function drawTouch() {
   if (!INPUT.touch || !G || !RUNNING || modalOpen()) return;
   var g = CX; layoutTouch();
   if (INPUT.joy) {
-    g.globalAlpha = 0.35; g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(INPUT.joy.ox, INPUT.joy.oy, 64, 0, TAU); g.fill();
-    g.globalAlpha = 0.85; var dx = INPUT.joy.x - INPUT.joy.ox, dy = INPUT.joy.y - INPUT.joy.oy, d = Math.hypot(dx, dy), m = Math.min(64, d);
-    g.fillStyle = '#E8F4FF'; g.strokeStyle = '#1A0E30'; g.lineWidth = 3; g.beginPath(); g.arc(INPUT.joy.ox + (d ? dx / d * m : 0), INPUT.joy.oy + (d ? dy / d * m : 0), 28, 0, TAU); g.fill(); g.stroke(); g.globalAlpha = 1;
+    g.globalAlpha = 0.35; g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(INPUT.joy.ox, INPUT.joy.oy, 46, 0, TAU); g.fill();
+    g.globalAlpha = 0.85; var dx = INPUT.joy.x - INPUT.joy.ox, dy = INPUT.joy.y - INPUT.joy.oy, d = Math.hypot(dx, dy), m = Math.min(46, d);
+    g.fillStyle = '#E8F4FF'; g.strokeStyle = '#1A0E30'; g.lineWidth = 3; g.beginPath(); g.arc(INPUT.joy.ox + (d ? dx / d * m : 0), INPUT.joy.oy + (d ? dy / d * m : 0), 20, 0, TAU); g.fill(); g.stroke(); g.globalAlpha = 1;
   }
   var ready = G.p.dashCd <= 0, pr = DASH_BTN.press > 0 ? 0.9 : 1; if (DASH_BTN.press > 0) DASH_BTN.press -= 0.016;
   g.globalAlpha = ready ? 0.92 : 0.5;
@@ -8327,7 +8421,7 @@ function clearBanners() { wheelReset(); BQ = []; clearTimeout(BANNER_T); $('bann
 HOOK.end = function (won) { endRun(won); };
 HOOK.punch = function (a) { if (SET.shake === 0) return; VIEW.zoom = Math.min(0.2, VIEW.zoom + a); };
 var BUZZ_T = 0;
-HOOK.buzz = function (p) { if (!SET.haptic || !navigator.vibrate || !RUNNING || !INPUT.touch || !GESTURED) return; var t = performance.now(); if (t - BUZZ_T < 80) return; BUZZ_T = t; try { navigator.vibrate(p); } catch (e) { } };
+HOOK.buzz = function (p) { if (!SET.haptic || !navigator.vibrate || !RUNNING || !INPUT.touch || !GESTURED || navigator.userActivation && !navigator.userActivation.hasBeenActive) return; var t = performance.now(); if (t - BUZZ_T < 80) return; BUZZ_T = t; try { navigator.vibrate(p); } catch (e) { } };
 
 /* ---------- HUD ---------- */
 var HUDC = {}, COIN_T = 0;
@@ -8687,11 +8781,9 @@ function frame(now) {
   if (INPUT.swipe && !INPUT.swipe.done && performance.now() - INPUT.swipe.t > 110) { INPUT.swipe.done = true; INPUT.dashQ = true; }
   if (G && RUNNING && !modalOpen()) {
     readMove();
-    if (G.slow > 0) G.slow -= real;
     if (G.hitstop > 0) { G.hitstop -= real; }
     else {
-      // slow motion keeps 60 small steps a second instead of 21 full ones: slow, but smooth
-      var slowK = G.slow > 0 || G.rl && G.rl.big ? WHEEL.slow : 1, sdt = DT * slowK, sp1 = GR.speed || 1; ACC += real * sp1; var n = 0;
+      var sp1 = GR.speed || 1; ACC += real * sp1; var n = 0;
       while (ACC >= DT && n < 4 * sp1) {
         var mx = INPUT.mx, my = INPUT.my;
         if (BOT.on || GR.speed !== 1) G.noRank = true;
@@ -8699,7 +8791,7 @@ function frame(now) {
         if (INPUT.held && performance.now() - INPUT.held > 380 && G.p.dashCd <= 0 && G.p.dashT <= 0 && !mevOn('still') && !mevOn('wave')) INPUT.dashQ = true; // holding the button keeps dashing
         if (INPUT.dashQ) { INPUT.dashQ = false; var dd = INPUT.dashDir; INPUT.dashDir = null; if (dd && (dd.force || Math.hypot(mx, my) < 0.2)) tryDash(dd.x, dd.y); else tryDash(mx, my); }
         if (Math.hypot(mx, my) > 0.1 && !META.seen.move && G.t > 1.5) { META.seen.move = 1; saveMeta(); }
-        step(sdt, mx, my); ACC -= DT; n++;
+        step(DT, mx, my); ACC -= DT; n++;
         if (!G.over && !G.won && (G.pendingLv || G.jackpot || G.shopPending)) break;
       }
       if (ACC > DT * 4) ACC = 0;
