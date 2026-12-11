@@ -464,6 +464,7 @@ body.big #tip{font-size:16px!important;width:max-content;max-width:88vw}body.big
 @media (max-width:520px){.modal.result .m-title,.modal.result .gd-earn{margin:0 0 6px}.modal.result .gd-earn{margin-top:7px}.modal.result .rkbox{padding:5px 10px;margin:5px 0}.modal.result .share{gap:5px;margin:2px 0 4px}}
 body.n-c #coinC,body.n-p #pot,body.n-l #lamps{display:none}body.n-c #coinBox i{visibility:hidden}
 @media (max-width:520px) and (orientation:portrait){body.big #tip{bottom:174px!important}}
+.orir .btn,.ori-b{white-space:nowrap}.orir{flex-wrap:wrap}
 </style>
 <meta name="description" content="크롬 구슬로 구미 군단을 터뜨리는 3D 핀볼 액션! 맵 이벤트, 멀티볼, 잭팟, 젤리 로봇청소기까지! 설치 없이 바로 플레이.">
 <meta property="og:type" content="website"><meta property="og:title" content="GUMBALL RIOT 3D · 말랑 구슬 대폭주">
@@ -8580,7 +8581,7 @@ var RANK = (function () {
       if (mine && ready() && !seen) place(board, mine.s, cc).then(function (n) { if (!L.isConnected) return; var sep = el('div', 'rk-sep', '···'); L.appendChild(sep); L.appendChild(line(n, { n: META.nick, c: META.cc, s: mine.s, t: mine.t, k: mine.k, w: mine.w, r: mine.r }, true)); }).catch(function () { });
     }).catch(function () { if (!L.isConnected) return; L.textContent = ''; L.appendChild(el('div', 'rk-msg', '랭킹을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.')); });
     var me = $('rkMe'); me.textContent = ready() ? '내 닉네임 ' + META.nick : '한 판 하고 닉네임을 정하면 올라가요';
-    var B2 = $('rkB'); B2.appendChild(btn('돌아가기', 'b-lime', goBack)); B2.appendChild(btn('닉네임·국기 바꾸기', 'b-chrome', function () { openProfile(openRank); }));
+    var B2 = $('rkB'); B2.appendChild(btn('돌아가기', 'b-lime', goBack)); B2.appendChild(btn(META.nick ? '닉네임·국기 바꾸기' : '닉네임 정하기', 'b-chrome', function () { openProfile(openRank); }));
   }
   function line(n, r, me) {
     var d = el('div', 'rkr' + (me ? ' me' : '') + (n <= 3 ? ' m' + n : '')), a = el('b', 'rk-n'), nm = el('span', 'rk-nick'), s = el('b', 'rk-s'), sub = el('small'); a.textContent = n > 100 ? '100+' : n; var nn = cleanNick(r.n); nm.textContent = nickProblem(nn) ? '익명' : nn; s.textContent = (+r.s || 0).toLocaleString('ko-KR');
