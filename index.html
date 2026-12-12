@@ -9209,7 +9209,7 @@ function firstGesture() { if (GESTURED) { AU.resume(); return; } GESTURED = true
 /* ---------- HOOKs from sim ---------- */
 var BANNER_T = null, BUNTIL = 0, BQ = [], BSEEN = {};
 function showBanner(title, sub, kind) {
-  var b = $('banner'), n = BSEEN[title] = (BSEEN[title] || 0) + 1, keep = kind === 'boss' || kind === 'event' || kind === 'warn', fst = / fst/.test(kind || ''), dur = kind === 'boss' ? 2000 : fst ? 2400 : n > 2 && !keep ? 1000 : 1500;
+  var b = $('banner'), n = BSEEN[title] = (BSEEN[title] || 0) + 1, fl = kind === 'floor', keep = fl || kind === 'boss' || kind === 'event' || kind === 'warn', fst = / fst/.test(kind || ''), dur = fl ? 3800 : kind === 'boss' ? 2000 : fst ? 2400 : n > 2 && !keep ? 1000 : 1500; /* a new floor changes how the next dash feels: give it time to read */
   if (fst) META.seenB[title] = 1; b.className = 'show ' + (kind || ''); b.innerHTML = '<div class="b-t">' + title + '</div>' + (sub && (n <= 2 || keep) ? '<div class="b-s">' + sub + '</div>' : ''); BUNTIL = performance.now() + dur; clearTimeout(BANNER_T);
   BANNER_T = setTimeout(function () { b.className = ''; var q = BQ.shift(); if (q && RUNNING) setTimeout(function () { showBanner(q[0], q[1], q[2]); }, 120); }, dur);
 }
